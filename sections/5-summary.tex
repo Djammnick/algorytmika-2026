@@ -1,0 +1,12 @@
+
+\begin{frame}[t]{Summary}
+\small
+\begin{itemize}
+\item \textbf{Problem:} answer arbitrary single queries $(XY)[I,J]$ for thin $X,Y$ with preprocessing $\ll N^2$ and query $\ll D$.
+\item \textbf{Key idea:} the $10^m$ leaves of an output form a cube. Leaves of small order (few per output) are read at query time; leaves of large order (few in total, shared widely) are pre-summed into \textbf{boxes}, sub-cubes whose definition does not depend on the output.
+\item \textbf{Combinatorics:} the rule ``scan from the highest level of $Q$, stop after $t$ non-$\Pz$ terms, star everything below'' partitions the leaves of order $\ge t$ into exactly $\alpha_t$ boxes per output (Lemmas 27, 28). Stars include $\Pz$, which is what makes queries fast.
+\item \textbf{Algorithmics:} $\le(m+1)\sum_{d\ge t}\beta_d$ boxes per tile, computed bottom-up by expanding the highest star into ten smaller boxes (Lemma 29); cost (8)--(9) in Thm.\,30.
+\item \textbf{Parameters:} $\rho=\frac{9m}{L-m+1}$, $c=L/m$, $t=\theta m$ trade preprocessing vs.\ query and savings vs.\ thinness.
+\item \textbf{Results:} Cor.\,26 ($N\ge D^{18}$: $N^2/D^{0.063}$ preprocessing, $D^{0.437}$ query); Thms.\,24, 25 for all $D\le N^\varepsilon$, $\varepsilon<0.1204\ldots$ (Table 2).
+\end{itemize}
+\end{frame}

@@ -1,0 +1,148 @@
+\begin{frame}[t]{4.2 Cubes: every output entry is the value of a cube}
+\small
+A \textbf{cube} is a string $\pi=\pi_1\cdots\pi_L$ whose symbols are the ten terms or a star $\ast$. Its leaves: replace each $\ast$ by any of the ten terms; $e$ stars give $10^e$ leaves (no star = a single leaf). Its \textbf{value} is
+$$\val(\pi):=\sum_{\tau\text{ leaf of }\pi}\Ph_\tau(a)\,\Ps_\tau(b).$$
+The cube $\pi^w$ of an output string $w$: $\ast$ at each level where $w$ has $z_0$ (levels of $Q$), and $\Pij$ where $w$ has $z_{ij}$. Then $(X_QY_Q)[w]=\val(\pi^w)$.
+
+\begin{block}{Strategy}
+Cut $\pi^w$ into parts that are again cubes, each leaf in exactly one part: $\;(X_QY_Q)[w]=\val(\pi^w)=\sum_{\text{parts }\pi\text{ of }\pi^w}\val(\pi)$, where the value of a part is \emph{shared} by all outputs having it as a part.
+\end{block}
+Two kinds of parts: each leaf of \textbf{small order} is a part on its own; leaves of \textbf{large order} are grouped into larger parts, the \textbf{boxes}.
+
+\medskip
+\textbf{Why order matters:} a leaf of larger order contributes to more output entries, so grouping it with others pays off more. A leaf of order $d$ contributes to $\binom{L-m+d}{d}$ outputs.
+\end{frame}
+
+\begin{frame}[t]{Example: the cube of $w=z_0z_{21}z_0$ ($L=3$, $Q=\{1,3\}$, $m=2$, $t=1$)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{.5\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=3.6mm,y=3.6mm]
+\foreach \c in {0,...,9}{\foreach \r in {0,...,9}{
+ \pgfmathtruncatemacro{\o}{(\c>0)+(\r>0)}
+ \ifnum\o=0 \def\f{black}\else\ifnum\o=1 \def\f{gray}\else\def\f{white}\fi\fi
+ \draw[fill=\f] (\c,-\r) rectangle ++(.8,-.8);}}
+\foreach \r in {1,...,9}{\draw[orange,thick] (-.15,{-\r+.15}) rectangle (9.95,{-\r-.95});}
+\foreach \c in {1,...,9}{\draw[teal,thick] ({\c-.15},.15) rectangle ({\c+.95},-.95);}
+\node[rotate=90,font=\tiny] at (-1.2,-4.5) {level 3 term: $\Pz,P_{11},\dots,P_{33}$};
+\node[font=\tiny] at (4.9,1.3) {level 1 term: $\Pz,P_{11},\dots,P_{33}$ (level 2 is fixed to $P_{21}$)};
+\end{tikzpicture}\\[2pt]
+black: order 0 (private leaf), gray: order 1, white: order 2
+\end{center}
+\end{column}
+\begin{column}{.5\textwidth}
+\begin{itemize}
+\item The cube $\ast P_{21}\ast$ has $100$ leaves: $1+18+81$ of orders $0,1,2$.
+\item With $t=1$ the query reads the private leaf (order $0<t$) directly, plus the $\alpha_1=18$ boxes:
+\begin{itemize}
+\item \textcolor{orange}{9 boxes $\ast P_{21}P_{ij}$} (rows): $10$ leaves each, level 1 starred;
+\item \textcolor{teal}{9 boxes $P_{ij}P_{21}\Pz$} (single cells): level 3 is $\Pz$.
+\end{itemize}
+\item These contain the other $90+9=99$ leaves.
+\item A box with a star is \emph{not} a subtree of the recursion: it consists of the same leaf of every subtree.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Definition of a box (and why a star includes $\Pz$)}
+\footnotesize
+Fix the switching order $t$, $0\le t\le m$. Boxes will collect the leaves of order $\ge t$, i.e.\ leaves choosing $\Pz$ at most $m-t$ times.
+
+\begin{definition}
+A \textbf{box} is a cube $\pi$ such that (i) at most $m-t$ of its symbols are $\Pz$ or $\ast$, and (ii) every star is at a lower level than every $\Pz$. Read by increasing level, its $\Pz$'s and stars are
+$$\underbrace{\ast\cdots\ast}_{e}\ \underbrace{\Pz\cdots\Pz}_{f-e},\qquad 0\le e\le f\le m-t,$$
+and its other $L-f$ symbols are among the nine $\Pij$.
+\end{definition}
+\begin{itemize}
+\item A leaf of a box picks $\Pz$ at most $f\le m-t$ times, so it has order $\ge t$.
+\item By (ii), a box is a leaf of order $\ge t$ with its $e$ \emph{lowest} $\Pz$'s turned into stars (not an arbitrary subset). So each leaf yields at most $m+1$ boxes: this keeps the total small (Lemma 29).
+\item \textbf{A star means all ten terms, $\Pz$ included.} One box then collects leaves of several orders ($m-f$ to $m-f+e$). If a star meant only the nine $\Pij$, each box would fix the set of $\Pz$-levels, and $w$ would need a box per subset of $Q$ of size $\le m-t$: about $2^m=\sqrt D$ boxes for small $t$, so $\approx\sqrt D$ query time, no saving below $N^2$ for $N^2/\sqrt D$ queries.
+\item The definition does not mention $w$: the same box serves many outputs.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Finding the box of a leaf: scan from the highest level, stop after $t$ non-$\Pz$ terms}
+\small
+Let $\tau$ contribute to $w$ with order $\ge t$. Go through the levels of $Q$ \emph{from the highest down}; stop once $t$ levels with a term $\ne\Pz$ have been seen. The box of $\tau$ equals $\tau$ everywhere except that \textbf{every level of $Q$ below the stopping level gets a star}.
+
+\medskip
+\textbf{Examples} ($m=4$, $t=2$, levels $\ell_1<\ell_2<\ell_3<\ell_4$ of $Q$):
+\begin{itemize}
+\item $\tau$ picks $P_{12},\Pz,P_{31},P_{22}$: we see $P_{22}$ at $\ell_4$, $P_{31}$ at $\ell_3$, stop. Box $=\ast\ \ast\ P_{31}\ P_{22}$ (it contains $\tau$ and 99 other leaves differing only at $\ell_1,\ell_2$).
+\item $\tau$ picks $\Pz,P_{23},\Pz,P_{11}$: stop at $\ell_2$. Box $=\ast\ P_{23}\ \Pz\ P_{11}$.
+\end{itemize}
+
+\medskip
+\textbf{In symbols.} For $\tau$ contributing to $w$ of order $\ge t$:
+\begin{align*}
+Z&:=\{\ell\in Q:\tau_\ell=\Pz\}&&\text{(levels where $\tau$ picks }\Pz\text{; ``zero'')}\\
+V&:=Z\cup\{\text{the }m-t-|Z|\text{ lowest levels of }Q\setminus Z\}&&(Z\text{ padded from the bottom})\\
+F_V&:=\{\ell\in Q:\ell<\min(Q\setminus V)\}&&\text{(levels not reached; ``free'')}
+\end{align*}
+$|V|=m-t$: $V$ is all of $Q$ except the $t$ levels where we saw a non-$\Pz$ term. For any $V\subseteq Q$ put $F_V:=Q$ if $V=Q$: $F_V$ is the longest initial segment of $Q$ contained in $V$.
+\end{frame}
+
+\begin{frame}[t]{The boxes of an output string $w$}
+\small
+For $V\subseteq Q$ with $|V|=m-t$, let $\mathcal B_V$ be the set of the $9^t$ cubes $\pi$ with
+$$\pi_\ell=\begin{cases}\ast&\ell\in F_V\\ \Pz&\ell\in V\setminus F_V\\ \text{one of the nine }\Pij&\ell\in Q\setminus V\\ \text{the term }\Pij\text{ with }w_\ell=z_{ij}&\ell\notin Q.\end{cases}$$
+\begin{itemize}
+\item Each is a box: (i) $|V|=m-t$ symbols are $\Pz$ or $\ast$; (ii) stars are below the $\Pz$'s because $F_V$ is an initial segment of $Q$. It has $10^{|F_V|}$ leaves.
+\item The \textbf{boxes of $w$} are all of $\mathcal B_V$, $|V|=m-t$. The box of $\tau$ is the one in $\mathcal B_V$ carrying $\tau$'s terms on $Q\setminus V$. ($\mathcal B_V$ depends on $w$, omitted from the notation.)
+\item \textbf{Counting.} There are $\binom m{m-t}$ sets $V$, hence $\binom mt9^t=\alpha_t$ boxes: exactly as many as leaves of order $t$ contributing to $w$. Indeed, for such a leaf take the lowest level of $Q$ where it picks $\ne\Pz$ and put stars at all lower levels of $Q$ (all levels if $t=0$): this is a bijection onto the boxes of $w$.
+\end{itemize}
+\begin{alertblock}{Remarkable}
+The $\alpha_t$ boxes cover \emph{every} leaf of order from $t$ to $m$, though they are only as many as the leaves of order exactly $t$.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Figure 10: the boxes of $w$ for $m=4$, $t=2$}
+\small
+\begin{center}
+\begin{tabular}{c|cccc|l|c}
+\toprule
+$V$ & $\ell_1$ & $\ell_2$ & $\ell_3$ & $\ell_4$ & sets $Z$ of its leaves & leaves per box\\\midrule
+$\{\ell_1,\ell_2\}$ & $\ast$ & $\ast$ & $\Pij$ & $\Pij$ & $\emptyset,\{\ell_1\},\{\ell_2\},\{\ell_1,\ell_2\}$ & $10^2$\\
+$\{\ell_1,\ell_3\}$ & $\ast$ & $\Pij$ & $\Pz$ & $\Pij$ & $\{\ell_3\},\{\ell_1,\ell_3\}$ & $10$\\
+$\{\ell_1,\ell_4\}$ & $\ast$ & $\Pij$ & $\Pij$ & $\Pz$ & $\{\ell_4\},\{\ell_1,\ell_4\}$ & $10$\\
+$\{\ell_2,\ell_3\}$ & $\Pij$ & $\Pz$ & $\Pz$ & $\Pij$ & $\{\ell_2,\ell_3\}$ & $1$\\
+$\{\ell_2,\ell_4\}$ & $\Pij$ & $\Pz$ & $\Pij$ & $\Pz$ & $\{\ell_2,\ell_4\}$ & $1$\\
+$\{\ell_3,\ell_4\}$ & $\Pij$ & $\Pij$ & $\Pz$ & $\Pz$ & $\{\ell_3,\ell_4\}$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Each row is one set $V$ (six sets of $m-t=2$ levels) and stands for $9^t=81$ boxes, one per choice of the two $\Pij$. Outside $Q$ all boxes carry the terms of the private leaf of $w$.
+\item Read each row from right to left: it stops at its second $\Pij$; levels to its left ($F_V$) carry stars.
+\item Every set $Z$ with $|Z|\le2$ appears in exactly one row (Lemma 27). So $6\cdot81=486=\alpha_2$ boxes contain each of the $\alpha_2+\alpha_3+\alpha_4=486+2916+6561=9963$ leaves of order $\ge2$ exactly once.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Lemma 27: every leaf of order $\ge t$ lies in exactly one box}
+\small
+A leaf choosing $\Pz$ on the set $Z$ is in a box of $\mathcal B_V$ iff it picks $\Pz$ at every level of $V\setminus F_V$ and at no level of $Q\setminus V$, i.e.\ iff $V\setminus F_V\subseteq Z\subseteq V$ (and then in exactly the one box with its terms on $Q\setminus V$).
+\begin{lemma}[27]
+Let $|Q|=m$, $0\le t\le m$. For every $Z\subseteq Q$ with $|Z|\le m-t$ there is \textbf{exactly one} $V\subseteq Q$, $|V|=m-t$, with $V\setminus F_V\subseteq Z\subseteq V$: namely $Z$ together with the $m-t-|Z|$ lowest levels of $Q\setminus Z$.
+\end{lemma}
+\emph{Proof.} Let $|V|=m-t$, $Z\subseteq V$. We show $V\setminus F_V\subseteq Z$ $\iff$ $V\setminus Z$ consists of the lowest levels of $Q\setminus Z$, which determines $V$.
+\begin{itemize}
+\item If $V=Q$: both hold ($F_V=Q$ so $V\setminus F_V=\emptyset$; and $V\setminus Z=Q\setminus Z$).
+\item Otherwise let $\ell$ be the lowest level of $Q\setminus V$. Then $F_V$ = levels of $Q$ below $\ell$, so $V\setminus F_V\subseteq Z$ says every level of $V\setminus Z$ is below $\ell$. As $Q\setminus Z$ is the disjoint union of $V\setminus Z$ and $Q\setminus V$, and all of $Q\setminus V$ is $\ge\ell$, this holds iff $V\setminus Z$ consists of the lowest levels of $Q\setminus Z$. \qed
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Lemma 28: an output entry = few products + few box values}
+\small
+\begin{lemma}[28]
+Let $w$ be an output string with inner set $Q$. The leaves of order $\ge t$ contributing to $w$ are exactly the leaves of the boxes in $\bigcup_{|V|=m-t}\mathcal B_V$, each in exactly one of them. Hence
+$$(X_QY_Q)[w]=\sum_{\substack{\tau\text{ contributing to }w\\\text{of order}<t}}\Ph_\tau(a)\Ps_\tau(b)\;+\sum_{\substack{V\subseteq Q\\|V|=m-t}}\ \sum_{\pi\in\mathcal B_V}\val(\pi),$$
+a sum of $\sum_{d=0}^{t-1}\alpha_d$ products and $\alpha_t$ values of boxes.
+\end{lemma}
+\emph{Proof.}
+\begin{itemize}
+\item A leaf of a box of $\mathcal B_V$ agrees with the private leaf outside $Q$, so it contributes to $w$, and picks $\Pz$ at most $|V|=m-t$ times: order $\ge t$.
+\item Conversely a leaf of order $\ge t$ contributing to $w$ picks $\Pz$ on some $Z\subseteq Q$, $|Z|\le m-t$; it lies in a box of $\mathcal B_V$ iff $V\setminus F_V\subseteq Z\subseteq V$, and then in exactly one such box. By Lemma 27 exactly one $V$ qualifies.
+\item Count: $\binom m{m-t}9^t=\binom mt9^t=\alpha_t$ boxes. \qed
+\end{itemize}
+\end{frame}

@@ -1,0 +1,79 @@
+
+\begin{frame}[t]{The idea in one picture: split the leaves by order}
+\small
+In Section 2 the cost had three parts: \textbf{small-order leaves}, \textbf{large-order leaves}, \textbf{encodings}. The data structure divides them:
+\medskip
+\begin{center}
+\begin{tabular}{p{3.2cm}p{4.2cm}p{5.5cm}}
+\toprule
+& \textbf{who handles it} & \textbf{why it works}\\\midrule
+order $d<t$ & the \textbf{query}, reading products one by one & each $w$ has only $\alpha_d$ of them: few\\[2pt]
+order $d\ge t$ & the \textbf{preprocessing}, pre-summed into \textbf{boxes} & few leaves in total ($\beta_d\le\rho^dM$), each shared by many outputs\\[2pt]
+encodings & preprocessing, \emph{once} & shared across all tiles\\\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+\begin{itemize}
+\item The $10^m$ leaves of $w$ form a \textbf{cube}: any of the 10 terms on each level of $Q$, the private leaf's terms elsewhere. Cut each cube into few sub-cubes (\emph{boxes}) so that a query adds a few box values instead of $10^m$ products.
+\item The definition of a box must \emph{not mention $w$}: then one stored box value serves many queries, keeping the number of boxes small (Lemma 29).
+\item The \textbf{switching order $t$} trades query time ($\approx\alpha_t$) against preprocessing ($\approx\rho^t$ boxes per output entry, $\rho<1$). The ratio $c=L/m$ trades time savings against how thin $X,Y$ must be.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Parameters (Table 1, condensed)}
+\scriptsize
+\begin{tabular}{lp{6.6cm}p{3.3cm}}
+\toprule
+\textbf{symbol} & \textbf{meaning} & \textbf{Sec.\,2 $\to$ Sec.\,4}\\\midrule
+$m$, $D=4^m$ & number of inner levels; inner dimension & \\
+$L,\ c=L/m$ & recursion levels, and ratio & $L=19m\to L=cm,\ c>10$\\
+$N_0=3^{L-m}$ & rows of a row block / columns of a column block & \\
+$K=\binom Lm$ & number of products $X_QY_Q$ per tile & \\
+$M=KN_0^2$ & output entries of a tile & \\
+$\alpha_d=\binom md9^d$ & leaves of order $d$ contributing to one output & \\
+$\beta_d=\binom L{m-d}9^{L-m+d}$ & leaves of order $d$ in a tile & $\beta_d\le2^{-d}M\to\le\rho^dM$\\
+$\rho=\frac{9m}{L-m+1}$ & decay rate, $\beta_d/\beta_{d-1}\le\rho$ & $\rho<\tfrac12\to\rho<1$\\
+$t$ & \textbf{switching order}: query reads leaves of order $<t$; preprocessing boxes the rest & $t=m/9\to t=\theta m$, $0<\theta<0.9$\\
+$\gamma$ & preprocessing $O(N^2\log^2D/D^\gamma)$ & $\tfrac1{18}\to$ Table 2\\
+$\varepsilon$ & results hold for $D\le N^\varepsilon$ & $\tfrac1{18}\to\varepsilon<R_c(\gamma)<0.1204\ldots$\\
+$q$ & query takes $O(D^q\log D)$ & none $\to$ Table 2\\
+$\kappa$ & $|W|\le N^2/D^\kappa$ & $\tfrac12\to$ Table 2\\\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{4.1 The results}
+\footnotesize
+Let $\varepsilon^*:=\dfrac{\ln4}{5\ln10}=0.1204\ldots$
+\begin{theorem}[Thm.\,24: data structure]
+For every $\varepsilon<\varepsilon^*$ and $q>0$ there is $\gamma>0$: given $X\in\mathbb Z^{N\times D},Y\in\mathbb Z^{D\times N}$, $2\le D\le N^\varepsilon$, entries of absolute value $N^{O(1)}$, we can preprocess deterministically in $O(N^2\log^2D/D^\gamma)$ time and space, after which any single $(XY)[I,J]$ is computed deterministically in $O(D^q\log D)$ time.
+\end{theorem}
+\begin{theorem}[Thm.\,25: wanted entries]
+For every $\varepsilon<\varepsilon^*$ and $\kappa>0$ there is $\gamma>0$: given also $W$ with $|W|\le N^2/D^\kappa$, all $(XY)[I,J]$, $(I,J)\in W$, are computed deterministically in $O(N^2\log^2D/D^\gamma)$ time.
+\end{theorem}
+\begin{corollary}[Cor.\,26: the instance used in Sections 3 and 5]
+If $N\ge D^{18}$: preprocessing $O(N^2/D^{0.063})$ time and space, then each entry in $O(D^{0.437})$ time. Hence all of $W$ in $O(|W|D^{0.437}+N^2/D^{0.063})$, which is $O(N^2/D^{0.063})$ whenever $|W|\le N^2/\sqrt D$.
+\end{corollary}
+Thm.\,25 follows from Thm.\,24 by one query per position of $W$, balancing preprocessing and total query time. The $\log$ factors can be removed by halving $\gamma$ (apply Thm.\,24 with $q/2$); for $D=1$ the bounds are trivial. $\varepsilon^*$ is the limit of the technique; it is explained in 4.4.
+\end{frame}
+
+\begin{frame}[t]{Table 2: explicit parameters (each row is a ratio $c=L/m$)}
+\footnotesize
+\begin{center}
+\begin{tabular}{rr|cccccc|ccccc}
+\toprule
+& & \multicolumn{6}{c|}{Thm.\,24: $\gamma$ for query time $D^q$} & \multicolumn{5}{c}{Thm.\,25: $\gamma$ for $|W|\le N^2/D^\kappa$}\\
+$c$ & $\varepsilon$ & .10 & .25 & .43 & .50 & .75 & .90 & $\kappa$=.10 & .25 & .50 & .75 & 1.0\\\midrule
+40 & .029 & .0205 & .0608 & .1175 & .1429 & .2417 & .3095 & .0166 & .0473 & .1060 & .1720 & .2442\\
+21 & .056 & .0112 & .0331 & .0640 & .0778 & .1316 & .1685 & .0099 & .0286 & .0653 & .1074 & .1546\\
+19 & .062 & .0097 & .0287 & .0555 & .0675 & .1142 & .1463 & .0087 & .0253 & .0578 & .0954 & .1379\\
+15 & .079 & .0061 & .0183 & .0354 & .0430 & .0728 & .0932 & .0057 & .0168 & .0389 & .0646 & .0941\\
+12 & .099 & .0028 & .0083 & .0160 & .0195 & .0330 & .0423 & .0027 & .0080 & .0186 & .0312 & .0459\\
+10.5 & .114 & .0007 & .0022 & .0043 & .0052 & .0089 & .0114 & .0007 & .0022 & .0052 & .0087 & .0129\\\bottomrule
+\end{tabular}
+\end{center}
+\small
+\begin{itemize}
+\item Larger $c$: larger $\gamma$ but smaller $\varepsilon$ (the product must be thinner). A slower query, or a sparser $W$, allows a larger $\gamma$. Values are rounded down.
+\item Column $q=0.43$ uses $t=m/9$ ($q=0.4277\ldots$): $c=19$ gives Thm.\,5 ($\gamma=1/18$); $c=21$ gives Cor.\,26. Thm.\,5 is the entry $c=19,q=0.43$ with $\kappa=\tfrac12$.
+\end{itemize}
+\end{frame}

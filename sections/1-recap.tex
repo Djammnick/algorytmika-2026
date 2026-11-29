@@ -1,0 +1,29 @@
+\begin{frame}[t]{What Section 4 adds, and the plan}
+\small
+Section 2 computed a \emph{known} sparse set $W$ of entries of $XY$ ($X\in\mathbb Z^{N\times D}$, $Y\in\mathbb Z^{D\times N}$) with a \emph{pruned recursion}. Section 4 extends it in two directions:
+\begin{enumerate}
+\item \textbf{A data structure.} Preprocess $X,Y$ in time $\ll N^2$ (less than writing down $XY$); then answer any single query $(XY)[I,J]$, \emph{not known in advance}, in time $\ll D$ (the cost of one inner product).
+\item \textbf{Free parameters.} Section 2 fixed $L=19m$, switching order $m/9$. Now they vary, giving better savings than $D^{1/18}$ and trade-offs between: savings, how thin $X,Y$ must be, query time, density of $W$.
+\end{enumerate}
+\medskip
+\textbf{Plan.} 4.1 results $\to$ 4.2 \emph{boxes} (the new idea) $\to$ 4.3 the data structure and its cost (Thm.~30) $\to$ 4.4 choosing parameters (Cor.~26, 31, Thms.~24, 25).
+\medskip
+
+\begin{alertblock}{Why this is not automatic}
+Preprocessing must store fewer than one number per entry of $XY$, so each stored number must serve \emph{many} entries; yet a query must do far fewer than $D$ operations.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Recap of Section 2 (vocabulary used throughout)}
+\footnotesize
+\begin{itemize}
+\item \textbf{Schönhage's identity}: 10 terms $\Pz,P_{ij}$ ($1\le i,j\le3$) compute a $3\times1\cdot1\times3$ outer product and a $1\times4\cdot4\times1$ inner product at once. Only $P_{ij}$ contributes to $z_{ij}$; \emph{every} term contributes to $z_0$.
+\item \textbf{Leaf} $\tau=\tau_1\cdots\tau_L$: term chosen at each of $L$ recursion levels ($10^L$ leaves). Level $\ell$ is \emph{lower} than $\ell'$ if $\ell<\ell'$. Each leaf multiplies two numbers $\Ph_\tau(a)\cdot\Ps_\tau(b)$ (the \emph{product at $\tau$}).
+\item \textbf{Output string} $w$ with \textbf{inner set} $Q$ ($|Q|=m$): $z_0$ at the $m$ levels of $Q$, some $z_{ij}$ elsewhere. It indexes the entry $(X_QY_Q)[w]$ of an $N_0\times D\times N_0$ product, $N_0=3^{L-m}$, $D=4^m$.
+\item A leaf \textbf{contributes to} $w$ if it picks $P_{ij}$ where $w$ has $z_{ij}$ (free choice on $Q$): $\;(X_QY_Q)[w]=\sum_{\tau\text{ contributing to }w}\Ph_\tau(a)\Ps_\tau(b)$. That is $10^m$ leaves.
+\item \textbf{Private leaf} of $w$: picks $\Pz$ at every level of $Q$; shared with no other output.
+\item \textbf{Order} of a leaf $=m-\#\{\text{levels where it picks }\Pz\}$. Leaves of order $d$ contributing to one $w$: $\alpha_d=\binom md 9^d$. Leaves of order $d$ in a tile: $\beta_d=\binom{L}{m-d}9^{L-m+d}$; $\beta_0=M$.
+\item \textbf{Tile}: $K_0=\lfloor\sqrt K\rfloor$ row blocks $\times$ $K_0$ column blocks, $K=\binom Lm$, $M=KN_0^2$ outputs; \textbf{encoding} of a band = array of $10^L$ numbers $\Ph_\tau$ (or $\Ps_\tau$), computed once per band and shared by all tiles.
+\end{itemize}
+\textbf{Intuition ($\alpha_d$ vs $\beta_d$):} high-order leaves are more numerous \emph{per output} ($\alpha_d$ grows) but each is shared by many outputs, so there are few in total ($\beta_d$ decays). This is the lever for the whole section.
+\end{frame}
