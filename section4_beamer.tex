@@ -2,25 +2,41 @@
 \usetheme{Madrid}\usecolortheme{seahorse}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{blocks}[rounded][shadow=false]
+\usepackage{babel}[polish]
 \usepackage{amsmath,amssymb,booktabs,tikz,lmodern}
 \usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit,
+  backgrounds,shapes.misc,babel}
+% overlaye w TikZ: [visible on=<2->]
+\tikzset{
+  invisible/.style={opacity=0,text opacity=0},
+  visible on/.style={alt={#1{}{invisible}}},
+  alt/.code args={<#1>#2#3}{\alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}}}
+
 \newcommand{\Pz}{P_0}\newcommand{\Pij}{P_{ij}}\newcommand{\val}{\mathrm{val}}
 \newcommand{\Ph}{\Phi}\newcommand{\Ps}{\Psi}
-\title[Section 4: a data structure]{The Matrix Theorem as a Data Structure}
-\subtitle{Section 4 of ``Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs'' (Alman, Vassilevska Williams)}
-\author{}\date{}
+\title[Section 4: The matrix theorem in general: a data structure]{Mnożenie cienkich macierzy jako struktura danych}
+\subtitle{Rozdział 4 ``Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs'' (Alman, Vassilevska Williams)}
+\author{Pavlo Tsikalyshyn, Jakub Stepaniuk}
+\date{2026-12-03}
 
 \begin{document}
-\begin{frame}\titlepage\end{frame}
 
-\input{sections/1-recap}
+\begin{frame}
+    \titlepage
+\end{frame}
 
-\input{sections/2-results}
+\input{sections/1-intro}
 
-\input{sections/3-boxes}
+\input{sections/2-recap}
 
-\input{sections/4-parameters}
+\input{sections/3-results}
 
-\input{sections/5-summary}
+\input{sections/4-boxes}
+
+\input{sections/5-parameters}
+
+\input{sections/6-summary}
 
 \end{document}

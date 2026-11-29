@@ -1,0 +1,38 @@
+\begin{frame}[t]{Co zmieni rozdział 4?}
+  \small
+    W rozdziale 2 dla pewnego \emph{znanego} zbioru \(W\) pól macierzy \(XY\) (\(X \in \mathbb Z^{N \times D}, Y \in \mathbb Z^{D \times N}\)) przy użyciu \emph{przyciętej rekursji}.
+    Rozszerzymy to podejście w następujące sposoby:
+\begin{enumerate}
+\item \textbf{Struktura danych.} Przeprowadzimy preprocessing w czasie \(\ll N^2\) (szybciej, niż wypisanie wyniku) i odpowiemy na dowolne pytanie o wartość pola w czasie \(\ll D\) (szybciej, niż obliczenie pola).
+\item \textbf{Wolne parametry.} W rozdziale 2 przyjęliśmy głębokość rekursji \(L=19m\) i ``switching order'' \(t=m/9\). Dzisiaj pozwolimy na zmianę tych parametrów, aby uzyskać kompromis między oszczędnością czasu, czasem zapytania, a grubością macierzy.
+\end{enumerate}
+\medskip
+
+\begin{alertblock}{Intuicja}
+  Preprocessing musi przechowywać mniej niż jedną wartość na każde pole \(XY\), więc każda z nich musi służyć \emph{wielu} zapytaniom. W dodatku zapytanie musi wykonać znacznie mniej niż \(D\) operacji.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Mapa rozdziału}
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw,rounded corners,fill=blue!8,align=center,text width=2.7cm,
+      minimum height=2.3cm,font=\small},
+    arr/.style={-{Stealth[length=3mm]},thick}]
+    \node[box] (s) {\textbf{2/4.1 Wyniki}\\ Co udało się \\ osiągnąć?};
+    \node[box,right=0.6cm of s] (h) {\textbf{4.2 Pudełka (boxes)}\\ Efektywne współdzielenie obliczeń \\ między zapytaniami};
+    \node[box,right=0.6cm of h] (f) {\textbf{4.3 Struktura danych}\\ i oszacowanie jej kosztów};
+    \node[box,right=0.6cm of f,fill=red!10] (p) {\textbf{4.4 Parametry i wnioski}\\ };
+    \draw[arr] (s)--(h); \draw[arr] (h)--(f); \draw[arr] (f)--(p);
+  \end{tikzpicture}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item<2-> Mnożenia odbywają się w \textbf{liściach} drzewa rekursji. Dodawania na drodze w dół
+      (\emph{kodowanie}) i w górę (\emph{dekodowanie}) są stosunkowo tanie.
+    \item<3-> \textbf{Nowość 1:} kodowanie zależy \emph{tylko od $X$} albo \emph{tylko od $Y$},
+      więc liczymy je raz i współdzielimy między wieloma wywołaniami.
+    \item<4-> \textbf{Nowość 2:} przycinamy drzewo i odwiedzamy tylko liście potrzebne chcianym wpisom.
+      Każdy wpis ma \emph{prywatny} liść, a pozostałe jego liście są współdzielone.
+      Wychodzi $\approx N^2/D^{1/18}$ liści po $O(\log^2 D)$ operacji każdy.
+  \end{itemize}
+\end{frame}
