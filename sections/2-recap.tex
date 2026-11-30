@@ -1,3 +1,5 @@
+
+
 \begin{frame}[t]{Recap of Section 2 (vocabulary used throughout)}
 \footnotesize
 \begin{itemize}
@@ -10,4 +12,32 @@
 \item \textbf{Tile}: $K_0=\lfloor\sqrt K\rfloor$ row blocks $\times$ $K_0$ column blocks, $K=\binom Lm$, $M=KN_0^2$ outputs; \textbf{encoding} of a band = array of $10^L$ numbers $\Ph_\tau$ (or $\Ps_\tau$), computed once per band and shared by all tiles.
 \end{itemize}
 \textbf{Intuition ($\alpha_d$ vs $\beta_d$):} high-order leaves are more numerous \emph{per output} ($\alpha_d$ grows) but each is shared by many outputs, so there are few in total ($\beta_d$ decays). This is the lever for the whole section.
+\end{frame}
+
+\begin{frame}[t]{Powtórka z rozdziału 2 (Tożsamość Schönhagego)}
+    \begin{itemize}
+        \item 10 termów \(\Pz,P_{ij}, 1 \le i,j\le 3\) obliczają na \(L\) rekurencyjnych wywołaniach jednocześnie iloczyn zewnętrzny \(3 \times 1 \cdot 1 \times 3\) oraz iloczyn skalarny \(1 \times 4 \cdot 4 \times 1\).
+        \item Tylko \(P_{ij}\) wnosi wkład do \(z_{ij}\), każdy term wnosi wkład do \(z_0\).
+        \item Oznaczamy napisy wyjściowe \(w = w_1 \dots w_L \in \{z_{ij}, z_0\}^L\)
+        \item Napis wyjściowy \(w\) ma \emph{zbiór wewnętrzny} \(Q\) jeśli \(w_\ell = z_0\) dla \(\ell \in Q\) (dla \(\ell \notin Q\) dowolnie). Indeksuje pole macierzy \((X_Q Y_Q)[w]\) - iloczynu macierzy \(N_0 \times D \times N_0, N_0 = 3^{L - m}, D = 4m\).
+        \item Dzielimy macierz na \emph{kafelki}, przecięcia \(K_0 = \lfloor \sqrt K \rfloor\) bloków rzędów i \(K_0\) bloków kolumn, \(K = \binom L m\). Łącznie to \(M = KN_0^2\).
+        \item Ustalamy \(K_0^2 \le K\) różnych zbiorów \(Q\) rozmiaru \(m\), po jednym na iloczyn blokowy w siatce. \(X_Q, Y_Q\) to blok wierszy i blok kolumn iloczynu blokowego wziązanego z tym \(Q\) (dla pozostałych \(Q\) ustalamy \(0\)).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Powtórka z rozdziału 2 (Liście rekursji)}
+    \begin{itemize}
+        \item Indeksujemy liście wywołań \(\tau = \tau_1 \dots \tau_L\)
+        \item Każdy liść oblicza \(\Ph_\tau(a)\cdot\Ps_\tau(b)\) - iloczyn enkodowań, które zależą odpowiednio jedynie od lewych i prawych wyrazów.
+        \item Liść \emph{wnosi wkład} do \(w\) o zbiorze wewnętrznym \(Q\) jeśli wybiera \(P_{ij}\) tam, gdzie \(w\) ma \(z_{ij}\) (na \(Q\) wybór dowolny).
+    \end{itemize}
+    \begin{exampleblock}{Liście a wynik}
+        \begin{align*}
+            (X_Q Y_Q)[w] = \sum_{\tau \text{ wnosi wkład do } w}\Ph_\tau(a)\cdot\Ps_\tau(b)
+        \end{align*}
+    \end{exampleblock}
+    \begin{itemize}
+        \item Rząd liścia \(\tau\) to \(m\) pomniejszone o liczbę poziomów w \(Q\), gdzie \(\tau_\ell \ne z_0\).
+        Liści o rzędzie \(d\) wnoszących wkład do jednego \(w\) jest \(\alpha_d = \binom m d 9^d\). Liści rzędu \(d\) w kafelku jest \(\beta_d = \binom L {m-d} 9^{L-m+d}\).
+    \end{itemize}
 \end{frame}

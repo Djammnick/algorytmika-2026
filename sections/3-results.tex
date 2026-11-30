@@ -1,43 +1,42 @@
 
-\begin{frame}[t]{The idea in one picture: split the leaves by order}
-\small
-In Section 2 the cost had three parts: \textbf{small-order leaves}, \textbf{large-order leaves}, \textbf{encodings}. The data structure divides them:
-\medskip
-\begin{center}
-\begin{tabular}{p{3.2cm}p{4.2cm}p{5.5cm}}
-\toprule
-& \textbf{who handles it} & \textbf{why it works}\\\midrule
-order $d<t$ & the \textbf{query}, reading products one by one & each $w$ has only $\alpha_d$ of them: few\\[2pt]
-order $d\ge t$ & the \textbf{preprocessing}, pre-summed into \textbf{boxes} & few leaves in total ($\beta_d\le\rho^dM$), each shared by many outputs\\[2pt]
-encodings & preprocessing, \emph{once} & shared across all tiles\\\bottomrule
-\end{tabular}
-\end{center}
-\medskip
-\begin{itemize}
-\item The $10^m$ leaves of $w$ form a \textbf{cube}: any of the 10 terms on each level of $Q$, the private leaf's terms elsewhere. Cut each cube into few sub-cubes (\emph{boxes}) so that a query adds a few box values instead of $10^m$ products.
-\item The definition of a box must \emph{not mention $w$}: then one stored box value serves many queries, keeping the number of boxes small (Lemma 29).
-\item The \textbf{switching order $t$} trades query time ($\approx\alpha_t$) against preprocessing ($\approx\rho^t$ boxes per output entry, $\rho<1$). The ratio $c=L/m$ trades time savings against how thin $X,Y$ must be.
-\end{itemize}
+\begin{frame}[t]{Switching order}
+    W rozdziale 2 koszt dzielił się głównie między trzy fazy:
+    \medskip
+    \begin{center}
+    \begin{tabular}{p{3.2cm}p{4.2cm}p{5.5cm}}
+    \toprule
+    & \textbf{kto wykonuje} & \textbf{uzasadnienie}\\\midrule
+    Rząd \(d < t\) & \textbf{zapytanie}, które wyczytuje iloczyny po kolei z każdego & każde \(w\) ma tylko \(\alpha_d\) takich liści.\\[2pt]
+    Rząd \(d \ge t\) & \textbf{preprocessing}, odpowiednio zagregowane wyniki & łącznie mało liści (\(\beta_d\le\rho^dM\)), każdy współdzielony przez wiele wyników.\\[2pt]
+    Enkodowanie & \textbf{preprocessing}, \emph{tylko raz} & Współdzielone przez wszystkie kafelki.\\\bottomrule
+    \end{tabular}
+    \end{center}
+    \medskip
+    \begin{itemize}
+    \item Wszystkie $10^m$ liści \(w\) tworzą \textbf{kostkę}: dowolny z \(10\) termów na całym \(Q\), na pozostałych poziomach termy prywatnego liścia. Podzielimy każdą kostkę na mniejsze podkostki (\emph{pudełka}) w taki sposób, aby zapytanie sumowało niewiele pudełek zamiast \(10^m\) iloczynów.
+    \item Definicja pudełka \emph{nie może zależeć od \(w\)}, aby jedno pudełko mogło służyć wielu zapytaniom, co pozwoli utrzymać niską liczbę pudełek.
+    \item \textbf{switching order $t$} wyznacza kompromis między czasem zapytania ($\approx\alpha_t$) a preprocessingeiem ($\approx\rho^t$ pudełek na pole wyjściowe, $\rho<1$). Iloraz $c=L/m$ wyznacza kompromis między oszczędnością czasu a grubością macierzy \(X, Y\).
+    \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Parameters (Table 1, condensed)}
+\begin{frame}[t]{Parametry}
 \scriptsize
 \begin{tabular}{lp{6.6cm}p{3.3cm}}
-\toprule
-\textbf{symbol} & \textbf{meaning} & \textbf{Sec.\,2 $\to$ Sec.\,4}\\\midrule
-$m$, $D=4^m$ & number of inner levels; inner dimension & \\
-$L,\ c=L/m$ & recursion levels, and ratio & $L=19m\to L=cm,\ c>10$\\
-$N_0=3^{L-m}$ & rows of a row block / columns of a column block & \\
-$K=\binom Lm$ & number of products $X_QY_Q$ per tile & \\
-$M=KN_0^2$ & output entries of a tile & \\
-$\alpha_d=\binom md9^d$ & leaves of order $d$ contributing to one output & \\
-$\beta_d=\binom L{m-d}9^{L-m+d}$ & leaves of order $d$ in a tile & $\beta_d\le2^{-d}M\to\le\rho^dM$\\
-$\rho=\frac{9m}{L-m+1}$ & decay rate, $\beta_d/\beta_{d-1}\le\rho$ & $\rho<\tfrac12\to\rho<1$\\
-$t$ & \textbf{switching order}: query reads leaves of order $<t$; preprocessing boxes the rest & $t=m/9\to t=\theta m$, $0<\theta<0.9$\\
-$\gamma$ & preprocessing $O(N^2\log^2D/D^\gamma)$ & $\tfrac1{18}\to$ Table 2\\
-$\varepsilon$ & results hold for $D\le N^\varepsilon$ & $\tfrac1{18}\to\varepsilon<R_c(\gamma)<0.1204\ldots$\\
-$q$ & query takes $O(D^q\log D)$ & none $\to$ Table 2\\
-$\kappa$ & $|W|\le N^2/D^\kappa$ & $\tfrac12\to$ Table 2\\\bottomrule
+    \toprule
+    \textbf{symbol} & \textbf{znaczene} & \textbf{Rozdz.\,2 $\to$ Rozdz.\,4}\\\midrule
+    $m$, $D=4^m$ & liczba poziomów wewnętrznych; wymiar wewnętrzny & \\
+    $L,\ c=L/m$ & liczba poziomów rekursji, stosunek do \(m\) & $L=19m\to L=cm,\ c>10$\\
+    $N_0=3^{L-m}$ & liczba rzędów w bloku / liczba kolumn w bloku & \\
+    $K=\binom Lm$ & liczba iloczynów $X_QY_Q$ w kafelku & \\
+    $M=KN_0^2$ & pola w kafelku & \\
+    $\alpha_d=\binom md9^d$ & liście rzędu $d$ dające wkład do jednego pola & \\
+    $\beta_d=\binom L{m-d}9^{L-m+d}$ & liście rzędu $d$ w kafelku & $\beta_d\le2^{-d}M\to\le\rho^dM$\\
+    $\rho=\frac{9m}{L-m+1}$ & stosunek spadku \(\beta\): $\beta_d/\beta_{d-1}\le\rho$ & $\rho<\tfrac12\to\rho<1$\\
+    $t$ & \textbf{switching order}: zapytanie wyczytuje liście rzędu $<t$; preprocessing agreguje resztę & $t=m/9\to t=\theta m$, $0<\theta<0.9$\\
+    $\gamma$ & preprocessing $O(N^2\log^2D/D^\gamma)$ & $\tfrac1{18}\to$ Table 2\\
+    $\varepsilon$ & wyniki działają dla $D\le N^\varepsilon$ & $\tfrac1{18}\to\varepsilon<R_c(\gamma)<0.1204\ldots$\\
+    $q$ & zapytanie zajmuje $O(D^q\log D)$ & none $\to$ Table 2\\
+    $\kappa$ & $|W|\le N^2/D^\kappa$ & $\tfrac12\to$ Table 2\\\bottomrule
 \end{tabular}
 \end{frame}
 
