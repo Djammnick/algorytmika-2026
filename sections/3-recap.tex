@@ -12,73 +12,68 @@
 \textbf{Intuition ($\alpha_d$ vs $\beta_d$):} high-order leaves are more numerous \emph{per output} ($\alpha_d$ grows) but each is shared by many outputs, so there are few in total ($\beta_d$ decays). This is the lever for the whole section.
 \end{frame}
 
-\begin{frame}[t]{Powtórka z rozdziału 2 (Tożsamość Schönhagego)}
+\begin{frame}[t]{Powtórka z rozdz.\,2: Tożsamość Schönhagego}
     \begin{itemize}
-        \item 10 termów \(\Pz,P_{ij}, 1 \le i,j\le 3\) obliczają na \(L\) rekurencyjnych wywołaniach jednocześnie iloczyn zewnętrzny \(3 \times 1 \cdot 1 \times 3\) oraz iloczyn skalarny \(1 \times 4 \cdot 4 \times 1\).
-        \item Tylko \(P_{ij}\) wnosi wkład do \(z_{ij}\), każdy term wnosi wkład do \(z_0\).
-        \item Oznaczamy napisy wyjściowe \(w = w_1 \dots w_L \in \{z_{ij}, z_0\}^L\)
-        \item Napis wyjściowy \(w\) ma \emph{zbiór wewnętrzny} \(Q\) jeśli \(w_\ell = z_0\) dla \(\ell \in Q\) (dla \(\ell \notin Q\) dowolnie). Indeksuje pole macierzy \((X_Q Y_Q)[w]\) - iloczynu macierzy \(N_0 \times D \times N_0, N_0 = 3^{L - m}, D = 4m\).
-        \item Dzielimy macierz na \emph{kafelki}, przecięcia \(K_0 = \lfloor \sqrt K \rfloor\) bloków rzędów i \(K_0\) bloków kolumn, \(K = \binom L m\). Łącznie to \(M = KN_0^2\).
-        \item Ustalamy \(K_0^2 \le K\) różnych zbiorów \(Q\) rozmiaru \(m\), po jednym na iloczyn blokowy w siatce. \(X_Q, Y_Q\) to blok wierszy i blok kolumn iloczynu blokowego wziązanego z tym \(Q\) (dla pozostałych \(Q\) ustalamy \(0\)).
+        \item \textbf{1 poziom rekursji:} 10 termów ($\Pz$ oraz $P_{ij}$ dla $1 \le i,j \le 3$) oblicza jednocześnie iloczyn zewnętrzny $3 \times 1 \cdot 1 \times 3$ oraz iloczyn skalarny $1 \times 4 \cdot 4 \times 1$ (błędy $\hat{p}_{ij}, \hat{q}_{ij}$ eliminujemy biorąc najniższy stopień wielomianu).
+        \item Tylko $P_{ij}$ wnosi wkład do $z_{ij}$, natomiast \textbf{każdy} z 10 termów wnosi wkład do $z_0$.
+        \item<2-> \textbf{$L$ poziomów rekursji:} wyniki indeksujemy napisami wyjściowymi
+        \[
+            w = w_1 \dots w_L \in \big(\{z_{ij} : 1 \le i,j \le 3\} \cup \{z_0\}\big)^L.
+        \]
+        \item<2-> \textbf{Zbiór wewnętrzny} $Q = \{\ell \in [L] : w_\ell = z_0\}$ rozmiaru $|Q| = m$ wyznacza iloczyn macierzy $(X_Q Y_Q)$ o wymiarach $(N_0 \times D) \cdot (D \times N_0)$, gdzie:
+        \[
+            N_0 = 3^{L-m} \text{ (pozycje } \ell \notin Q\text{)}, \qquad D = 4^m \text{ (pozycje } \ell \in Q\text{)}.
+        \]
     \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Powtórka z rozdziału 2 (Liście rekursji)}
+\begin{frame}[t]{Powtórka z rozdz.\,2: Kafelkowanie i kodowania}
     \begin{itemize}
-        \item Indeksujemy liście wywołań \(\tau = \tau_1 \dots \tau_L\)
-        \item Każdy liść oblicza \(\Ph_\tau(a)\cdot\Ps_\tau(b)\) - iloczyn enkodowań, które zależą odpowiednio jedynie od lewych i prawych wyrazów.
-        \item Liść \emph{wnosi wkład} do \(w\) o zbiorze wewnętrznym \(Q\) jeśli wybiera \(P_{ij}\) tam, gdzie \(w\) ma \(z_{ij}\) (na \(Q\) wybór dowolny).
+        \item Jest $K = \binom{L}{m}$ zbiorów $Q$, więc jedno wywołanie może obliczyć $K$ iloczynów $(X_Q Y_Q)$ rozmiaru $N_0 \times N_0$.
+        \item<2-> \textbf{Podział macierzy $X, Y$ na kafelki:}
+        \begin{itemize}
+            \item Dzielimy wiersze $X$ i kolumny $Y$ na pasy szerokości $K_0 N_0$ ($K_0 = \lfloor \sqrt{K} \rfloor$), a wymiar wewnętrzny na $N/D$ warstw grubości $D$.
+            \item Wewnątrz jednego kafelka przypisujemy każdemu z $K_0^2 \le K$ bloków inny zbiór $Q$ (niewykorzystane $Q$ zerujemy). Suma po $N/D$ warstwach daje pełny blok macierzy $XY$.
+        \end{itemize}
+        \item<3-> \textbf{Kluczowa własność kodowań:} lewe kodowania $\Ph_\tau(X)$ zależą \emph{wyłącznie} od pasa wierszy $X$, a prawe $\Ps_\tau(Y)$ \emph{wyłącznie} od pasa kolumn $Y$ — liczymy je raz na pas i współdzielimy między kafelkami.
     \end{itemize}
-    \begin{exampleblock}{Liście a wynik}
-        \begin{align*}
-            (X_Q Y_Q)[w] = \sum_{\tau \text{ wnosi wkład do } w}\Ph_\tau(a)\cdot\Ps_\tau(b)
-        \end{align*}
+\end{frame}
+
+\begin{frame}[t]{Powtórka z rozdz.\,2: Liście rekursji i ich rząd}
+    \begin{itemize}
+        \item Liść drzewa rekursji $\tau = \tau_1 \dots \tau_L \in \{\Pz, P_{ij}\}^L$ oblicza iloczyn $\Ph_\tau(X) \cdot \Ps_\tau(Y)$.
+        \item $\tau$ \textbf{wnosi wkład} do napisu $w$ (o zbiorze wewnętrznym $Q$), gdy dla każdego $\ell \notin Q$ wybiera $\tau_\ell = P_{i_\ell j_\ell}$ zgodne z $w_\ell = z_{i_\ell j_\ell}$ (na $Q$ wybór dowolny).
+    \end{itemize}
+    \begin{exampleblock}{Wartość pojedynczego pola}
+        \[
+            (X_Q Y_Q)[w] = \sum_{\tau \text{ wnosi wkład do } w} \Ph_\tau(X) \cdot \Ps_\tau(Y)
+        \]
     \end{exampleblock}
     \begin{itemize}
-        \item Rząd liścia \(\tau\) to \(m\) pomniejszone o liczbę poziomów w \(Q\), gdzie \(\tau_\ell \ne z_0\).
-        Liści o rzędzie \(d\) wnoszących wkład do jednego \(w\) jest \(\alpha_d = \binom m d 9^d\). Liści rzędu \(d\) w kafelku jest \(\beta_d = \binom L {m-d} 9^{L-m+d}\).
+        \item<2-> \textbf{Rząd liścia $d$:} liczba poziomów $\ell \in Q$, na których $\tau_\ell \ne \Pz$ (wybiera $P_{ij}$).
+        \begin{itemize}
+            \item $d = 0$: \textbf{liść prywatny} (same $\Pz$ na $Q$) — należy tylko do jednego $w$.
+            \item $\alpha_d = \binom{m}{d} 9^d$ — liście rzędu $d$ dla \textbf{jednego} $w$ (rośnie z $d$).
+            \item $\beta_d = \binom{L}{m-d} 9^{L-m+d} \le \rho^d M$ — wszystkie liście rzędu $d$ w \textbf{kafelku} (maleje geometrycznie dla $\rho = \frac{9m}{L-m+1} < 1$, gdzie $M = K N_0^2$).
+        \end{itemize}
     \end{itemize}
 \end{frame}
 
-
-\begin{frame}[t]{Switching order}
-    W rozdziale 2 koszt dzielił się głównie między trzy fazy:
-    \medskip
-    \begin{center}
-    \begin{tabular}{p{3.2cm}p{4.2cm}p{5.5cm}}
-    \toprule
-    & \textbf{kto wykonuje} & \textbf{uzasadnienie}\\\midrule
-    Rząd \(d < t\) & \textbf{zapytanie}, które wyczytuje iloczyny po kolei z każdego & każde \(w\) ma tylko \(\alpha_d\) takich liści.\\[2pt]
-    Rząd \(d \ge t\) & \textbf{preprocessing}, odpowiednio zagregowane wyniki & łącznie mało liści (\(\beta_d\le\rho^dM\)), każdy współdzielony przez wiele wyników.\\[2pt]
-    Enkodowanie & \textbf{preprocessing}, \emph{tylko raz} & Współdzielone przez wszystkie kafelki.\\\bottomrule
-    \end{tabular}
-    \end{center}
-    \medskip
+\begin{frame}[t]{Od Rozdziału 2 (offline) do Rozdziału 4 (online)}
     \begin{itemize}
-    \item Wszystkie $10^m$ liści \(w\) tworzą \textbf{kostkę}: dowolny z \(10\) termów na całym \(Q\), na pozostałych poziomach termy prywatnego liścia. Podzielimy każdą kostkę na mniejsze podkostki (\emph{pudełka}) w taki sposób, aby zapytanie sumowało niewiele pudełek zamiast \(10^m\) iloczynów.
-    \item Definicja pudełka \emph{nie może zależeć od \(w\)}, aby jedno pudełko mogło służyć wielu zapytaniom, co pozwoli utrzymać niską liczbę pudełek.
-    \item \textbf{switching order $t$} wyznacza kompromis między czasem zapytania ($\approx\alpha_t$) a preprocessingeiem ($\approx\rho^t$ pudełek na pole wyjściowe, $\rho<1$). Iloraz $c=L/m$ wyznacza kompromis między oszczędnością czasu a grubością macierzy \(X, Y\).
+        \item \textbf{Wynik Rozdziału 2 (Tw.\,5):} znając z góry zbiór chcianych pól $W$ ($|W| \le N^2/D^{1/2}$), odwiedzamy tylko liście potrzebne dla $W$ i liczymy je w czasie $\tilde{O}(N^2 / D^{1/18})$.
+        \item<2-> \textbf{Problem w Rozdziale 4:} w trybie \emph{online} nie znamy zapytań z góry — trzeba obsłużyć \textbf{każde} z $M$ pól w kafelku. Rozdzielamy liście progiem $t$ (\emph{switching order}):
     \end{itemize}
-\end{frame}
-
-\begin{frame}[t]{Parametry}
-\scriptsize
-\begin{tabular}{lp{6.6cm}p{3.3cm}}
+    \medskip
+    \onslide<2->{
+    \begin{center}
+    \small
+    \begin{tabular}{p{2.7cm}p{3.4cm}p{6.2cm}}
     \toprule
-    \textbf{symbol} & \textbf{znaczene} & \textbf{Rozdz.\,2 $\to$ Rozdz.\,4}\\\midrule
-    $m$, $D=4^m$ & liczba poziomów wewnętrznych; wymiar wewnętrzny & \\
-    $L,\ c=L/m$ & liczba poziomów rekursji, stosunek do \(m\) & $L=19m\to L=cm,\ c>10$\\
-    $N_0=3^{L-m}$ & liczba rzędów w bloku / liczba kolumn w bloku & \\
-    $K=\binom Lm$ & liczba iloczynów $X_QY_Q$ w kafelku & \\
-    $M=KN_0^2$ & pola w kafelku & \\
-    $\alpha_d=\binom md9^d$ & liście rzędu $d$ dające wkład do jednego pola & \\
-    $\beta_d=\binom L{m-d}9^{L-m+d}$ & liście rzędu $d$ w kafelku & $\beta_d\le2^{-d}M\to\le\rho^dM$\\
-    $\rho=\frac{9m}{L-m+1}$ & stosunek spadku \(\beta\): $\beta_d/\beta_{d-1}\le\rho$ & $\rho<\tfrac12\to\rho<1$\\
-    $t$ & \textbf{switching order}: zapytanie wyczytuje liście rzędu $<t$; preprocessing agreguje resztę & $t=m/9\to t=\theta m$, $0<\theta<0.9$\\
-    $\gamma$ & preprocessing $O(N^2\log^2D/D^\gamma)$ & $\tfrac1{18}\to$ Table 2\\
-    $\varepsilon$ & wyniki działają dla $D\le N^\varepsilon$ & $\tfrac1{18}\to\varepsilon<R_c(\gamma)<0.1204\ldots$\\
-    $q$ & zapytanie zajmuje $O(D^q\log D)$ & none $\to$ Table 2\\
-    $\kappa$ & $|W|\le N^2/D^\kappa$ & $\tfrac12\to$ Table 2\\\bottomrule
-\end{tabular}
+    \textbf{składnik} & \textbf{kto wykonuje} & \textbf{dlaczego to działa}\\\midrule
+    Kodowania pasm & \textbf{preprocessing} & Zależą tylko od pasów $X$ i $Y$, współdzielone przez wszystkie kafelki.\\[3pt]
+    Liście rzędu $d < t$ & \textbf{zapytanie} & Dla ustalonego $w$ jest ich tylko $\sum_{d<t} \alpha_d$ — czytamy je bezpośrednio.\\[3pt]
+    Liście rzędu $d \ge t$ & \textbf{preprocessing} & Łącznie jest ich mało ($\beta_d \le \rho^d M$), więc grupujemy je w \textbf{pudełka} (liczone przez \textbf{kostki}).\\\bottomrule
+    \end{tabular}
+    \end{center}}
 \end{frame}
-
