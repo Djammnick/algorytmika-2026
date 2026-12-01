@@ -19,20 +19,17 @@
     box/.style={draw,rounded corners,fill=blue!8,align=center,text width=2.7cm,
       minimum height=3.5cm,font=\small},
     arr/.style={-{Stealth[length=3mm]},thick}]
-    \node[box] (s) {\textbf{2/4.1 Wyniki}\\ Co udało się \\ osiągnąć?};
-    \node[box,right=0.6cm of s] (h) {\textbf{4.2 Pudełka (boxes)}\\ Efektywne współdzielenie obliczeń \\ między zapytaniami};
-    \node[box,right=0.6cm of h] (f) {\textbf{4.3 Struktura danych}\\ i oszacowanie jej kosztów};
-    \node[box,right=0.6cm of f,fill=red!10] (p) {\textbf{4.4 Parametry i wnioski}\\ };
+    \node[box] (s) {\textbf{Wyniki}\\ Co udało się \\ osiągnąć?};
+    \node[box,right=0.6cm of s] (h) {\textbf{Konstrukcja algorytmu i parametry} \\ powtórka i co się zmieniło};
+    \node[box,right=0.6cm of h] (f) {\textbf{Kostki i pudełka} \\ Efektywne współdzielenie obliczeń \\ między zapytaniami};
+    \node[box,right=0.6cm of f] (p) {\textbf{Struktura danych} \\ i oszacowanie jej kosztów};
     \draw[arr] (s)--(h); \draw[arr] (h)--(f); \draw[arr] (f)--(p);
   \end{tikzpicture}
   \vspace{0.6em}
   \begin{itemize}
-    \item<2-> Mnożenia odbywają się w \textbf{liściach} drzewa rekursji. Dodawania na drodze w dół
-      (\emph{kodowanie}) i w górę (\emph{dekodowanie}) są stosunkowo tanie.
-    \item<3-> \textbf{Nowość 1:} kodowanie zależy \emph{tylko od $X$} albo \emph{tylko od $Y$},
-      więc liczymy je raz i współdzielimy między wieloma wywołaniami.
-    \item<4-> \textbf{Nowość 2:} przycinamy drzewo i odwiedzamy tylko liście potrzebne chcianym wpisom.
-      Każdy wpis ma \emph{prywatny} liść, a pozostałe jego liście są współdzielone.
-      Wychodzi $\approx N^2/D^{1/18}$ liści po $O(\log^2 D)$ operacji każdy.
+    \item<2-> \textbf{Wyniki:} cel rozdziału~4 oraz kompromis między kosztem preprocessingu a~czasem zapytania online.
+    \item<3-> \textbf{Konstrukcja i parametry:} powtórka rekurencji Schönhagego i~kafelkowania oraz dostosowanie parametrów do trybu online.
+    \item<4-> \textbf{Kostki i pudełka:} podział liści wysokiego rzędu na pudełka, ~ich obliczanie i wykorzystanie.
+    \item<5-> \textbf{Struktura danych:} pełny, uogólniony algorytm w wersji online.
   \end{itemize}
 \end{frame}

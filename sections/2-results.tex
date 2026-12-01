@@ -1,0 +1,14 @@
+\begin{frame}[t]{4.1 The results}
+\footnotesize
+Let $\varepsilon^*:=\dfrac{\ln4}{5\ln10}=0.1204\ldots$
+\begin{theorem}[Thm.\,24: data structure]
+For every $\varepsilon<\varepsilon^*$ and $q>0$ there is $\gamma>0$: given $X\in\mathbb Z^{N\times D},Y\in\mathbb Z^{D\times N}$, $2\le D\le N^\varepsilon$, entries of absolute value $N^{O(1)}$, we can preprocess deterministically in $O(N^2\log^2D/D^\gamma)$ time and space, after which any single $(XY)[I,J]$ is computed deterministically in $O(D^q\log D)$ time.
+\end{theorem}
+\begin{theorem}[Thm.\,25: wanted entries]
+For every $\varepsilon<\varepsilon^*$ and $\kappa>0$ there is $\gamma>0$: given also $W$ with $|W|\le N^2/D^\kappa$, all $(XY)[I,J]$, $(I,J)\in W$, are computed deterministically in $O(N^2\log^2D/D^\gamma)$ time.
+\end{theorem}
+\begin{corollary}[Cor.\,26: the instance used in Sections 3 and 5]
+If $N\ge D^{18}$: preprocessing $O(N^2/D^{0.063})$ time and space, then each entry in $O(D^{0.437})$ time. Hence all of $W$ in $O(|W|D^{0.437}+N^2/D^{0.063})$, which is $O(N^2/D^{0.063})$ whenever $|W|\le N^2/\sqrt D$.
+\end{corollary}
+Thm.\,25 follows from Thm.\,24 by one query per position of $W$, balancing preprocessing and total query time. The $\log$ factors can be removed by halving $\gamma$ (apply Thm.\,24 with $q/2$); for $D=1$ the bounds are trivial. $\varepsilon^*$ is the limit of the technique; it is explained in 4.4.
+\end{frame}
