@@ -1,3 +1,22 @@
+\begin{frame}[t]{Wspomnienia z rozdziału 2...}
+  \begin{twierdzenie}
+    Niech $D\ge4$ będzie potęgą czwórki i niech $N\ge D^{18}$. Dla danych macierzy
+    $X\in\mathbb{Z}^{N\times D}$ i $Y\in\mathbb{Z}^{D\times N}$, których wpisy są liczbami całkowitymi
+    o wartości bezwzględnej co najwyżej $N^{O(1)}$, oraz zbioru $W$ co najwyżej
+    $N^2/\sqrt D$ pozycji macierzy $N\times N$, wpisy $(XY)[I,J]$ dla $(I,J)\in W$
+    można obliczyć deterministycznie w czasie
+    \[
+      O\left(\frac{N^2\log^2 D}{D^{1/18}}\right).
+    \]
+  \end{twierdzenie}
+  \midrule
+  \begin{itemize}
+    \item $X$, $Y$ i $XY$ mogą być \textbf{dowolnymi gęstymi} macierzami.
+    \item O zbiorze $W$ zakładamy tylko tyle, że $|W|\le N^2/\sqrt D$. Nie zakładamy żadnej struktury.
+    \item Stałe (np. wykładnik $18$) dobrano tak, żeby prezentacja była prosta.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}[t]{Co zmieni rozdział 4?}
   \small
     W rozdziale 2 dla pewnego \emph{znanego} zbioru \(W\) pól macierzy \(XY\) (\(X \in \mathbb Z^{N \times D}, Y \in \mathbb Z^{D \times N}\)) przy użyciu \emph{przyciętej rekursji}.
