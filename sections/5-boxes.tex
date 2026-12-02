@@ -39,7 +39,7 @@ Każdy liść \textbf{małego rzędu} \(<t\) będzie stanowić osobną część,
   tline/.style={draw=black!55, line width=0.5pt}
 ]
   % Korzeń i szyna rozdzielająca na poziom 1
-  \node[tnode] (root) at (4.275, 2.25) {root};
+  \node[tnode] (root) at (4.275, 2.25) {korzeń};
   \draw[tline] (root.south) -- (4.275, 1.82);
   \draw[tline] (0, 1.82) -- (8.55, 1.82);
 
@@ -90,7 +90,7 @@ Każdy liść \textbf{małego rzędu} \(<t\) będzie stanowić osobną część,
     (2*0.95 - 0.36, 1.68) rectangle (2*0.95 + 0.36, -3.42);
 
   % Etykieta liścia prywatnego
-  \node[anchor=south east, font=\footnotesize, inner sep=1pt] (priv) at (-0.18, 0.34) {liść prywatny};
+  \node[anchor=south east, font=\footnotesize, inner sep=1pt] (priv) at (-0.20, 0.22) {liść prywatny};
   \draw[-{Stealth[length=1.8mm]}, line width=0.55pt] (priv.south east) -- (-0.11, 0.11);
 
   % Etykiety wierszy po lewej stronie i klamra poziomu 3
@@ -149,15 +149,92 @@ a jej pozostałe $L-f$ symboli należy do dziewięciu składników $\Pij$.
 \end{frame}
 
 \begin{frame}[t]{Znajdowanie pudełka danego liścia}
-Niech $\tau$ wchodzi w skład $w$ i ma rząd $\ge t$. Przeglądamy poziomy z $Q$ \emph{od najwyższego w dół}; zatrzymujemy się po napotkaniu $t$ poziomów ze składnikiem $\ne\Pz$. Pudełko liścia $\tau$ jest równe $\tau$ wszędzie poza tym, że \textbf{każdy poziom z $Q$ poniżej poziomu zatrzymania otrzymuje gwiazdkę}.
+\footnotesize
+Niech $\tau$ wchodzi w~skład $w$ i~ma rząd $\ge t$. Przeglądamy poziomy z~$Q$ \emph{od najwyższego w~dół}; zatrzymujemy się po napotkaniu $t$ poziomów ze składnikiem $\ne\Pz$. Pudełko liścia $\tau$ jest równe $\tau$ wszędzie poza tym, że \textbf{każdy poziom z~$Q$ poniżej poziomu zatrzymania otrzymuje gwiazdkę}.
 
-\medskip
-\textbf{Przykłady} ($m=4$, $t=2$, poziomy $\ell_1<\ell_2<\ell_3<\ell_4$ zbioru $Q$):
-\begin{itemize}
-\item $\tau$ wybiera $P_{12},\Pz,P_{31},P_{22}$: widzimy $P_{22}$ na $\ell_4$, $P_{31}$ na $\ell_3$, stop. Pudełko $=\ast\ \ast\ P_{31}\ P_{22}$ (zawiera $\tau$ oraz 99 innych liści różniących się wyłącznie na $\ell_1,\ell_2$).
-\item $\tau$ wybiera $\Pz,P_{23},\Pz,P_{11}$: stop na $\ell_2$. Pudełko $=\ast\ P_{23}\ \Pz\ P_{11}$.
-\end{itemize}
+\vspace{0.3em}
+\begin{center}
+\begin{tikzpicture}[
+  cell/.style={draw=black!75, fill=blue!8, rounded corners=2pt,
+    minimum width=1.10cm, minimum height=0.44cm, inner sep=1pt, font=\footnotesize},
+  hit/.style={draw=teal!80!black, fill=teal!10, thick, rounded corners=2pt,
+    minimum width=1.10cm, minimum height=0.44cm, inner sep=1pt, font=\footnotesize\bfseries},
+  starcell/.style={draw=orange!80!black, fill=orange!32, thick, rounded corners=2pt,
+    minimum width=1.10cm, minimum height=0.44cm, inner sep=1pt, font=\footnotesize\bfseries},
+  rlbl/.style={anchor=east, font=\footnotesize, inner sep=2pt},
+  badge/.style={font=\scriptsize, inner sep=1pt}
+]
 
+  % ==================== PRZYKŁAD 1 ====================
+  \begin{scope}[shift={(0,0)}]
+    \draw[-{Stealth[length=2mm]}, thick, teal!80!black] (7.15, 0.56) -- (1.85, 0.56)
+      node[midway, above=0pt, font=\scriptsize] {przeglądanie poziomów $Q$ od $\ell_4$ w~dół};
+
+    \foreach \idx/\lvl in {0/\ell_1, 1/\ell_2, 2/\ell_3, 3/\ell_4} {
+      \node[font=\scriptsize] at (2.4 + \idx*1.4, 0.24) {$\lvl$};
+    }
+
+    \node[rlbl] at (1.72, -0.18) {liść $\tau$:};
+    \node[cell] (a1) at (2.4, -0.18) {$P_{12}$};
+    \node[cell] (a2) at (3.8, -0.18) {$\Pz$};
+    \node[hit]  (a3) at (5.2, -0.18) {$P_{31}$};
+    \node[hit]  (a4) at (6.6, -0.18) {$P_{22}$};
+
+    \node[badge, teal!80!black] at (6.6, -0.58) {\textbf{1.} ($\ne\Pz$)};
+    \node[badge, teal!80!black] at (5.2, -0.58) {\textbf{2. STOP}};
+    \draw[-{Stealth[length=1.6mm]}, orange!85!black] (a1.south) -- (2.4, -0.94);
+    \draw[-{Stealth[length=1.6mm]}, orange!85!black] (a2.south) -- (3.8, -0.94);
+
+    \draw[dashed, thick, orange!85!black] (4.5, 0.28) -- (4.5, -1.48);
+
+    \node[rlbl] at (1.72, -1.18) {pudełko:};
+    \node[starcell] at (2.4, -1.18) {$\ast$};
+    \node[starcell] at (3.8, -1.18) {$\ast$};
+    \node[cell]     at (5.2, -1.18) {$P_{31}$};
+    \node[cell]     at (6.6, -1.18) {$P_{22}$};
+
+    \node[anchor=west, align=left, font=\scriptsize] at (7.45, -0.68)
+      {Wynik: $\ast\ \ast\ P_{31}\ P_{22}$\\
+       Zawiera $\tau$ oraz $99$ innych liści\\
+       (różniących się na $\ell_1,\ell_2$).};
+  \end{scope}
+
+  \draw[gray!35, thick] (0.1, -1.78) -- (12.6, -1.78);
+
+  % ==================== PRZYKŁAD 2 ====================
+  \begin{scope}[shift={(0,-2.48)}]
+    \draw[-{Stealth[length=2mm]}, thick, teal!80!black] (7.15, 0.44) -- (1.85, 0.44);
+    \foreach \idx/\lvl in {0/\ell_1, 1/\ell_2, 2/\ell_3, 3/\ell_4} {
+      \node[font=\scriptsize] at (2.4 + \idx*1.4, 0.16) {$\lvl$};
+    }
+
+    \node[rlbl] at (1.72, -0.24) {liść $\tau$:};
+    \node[cell] (b1) at (2.4, -0.24) {$\Pz$};
+    \node[hit]  (b2) at (3.8, -0.24) {$P_{23}$};
+    \node[cell] (b3) at (5.2, -0.24) {$\Pz$};
+    \node[hit]  (b4) at (6.6, -0.24) {$P_{11}$};
+
+    \node[badge, teal!80!black] at (6.6, -0.64) {\textbf{1.} ($\ne\Pz$)};
+    \node[badge, gray!80!black] at (5.2, -0.64) {pomijamy};
+    \node[badge, teal!80!black] at (3.8, -0.64) {\textbf{2. STOP}};
+    \draw[-{Stealth[length=1.6mm]}, orange!85!black] (b1.south) -- (2.4, -1.00);
+
+    \draw[dashed, thick, orange!85!black] (3.1, 0.22) -- (3.1, -1.54);
+
+    \node[rlbl] at (1.72, -1.24) {pudełko:};
+    \node[starcell] at (2.4, -1.24) {$\ast$};
+    \node[cell]     at (3.8, -1.24) {$P_{23}$};
+    \node[cell]     at (5.2, -1.24) {$\Pz$};
+    \node[cell]     at (6.6, -1.24) {$P_{11}$};
+
+    \node[anchor=west, align=left, font=\scriptsize] at (7.45, -0.74)
+      {Wynik: $\ast\ P_{23}\ \Pz\ P_{11}$\\
+       Zatrzymanie na $\ell_2$, więc tylko $\ell_1$\\
+       otrzymuje gwiazdkę ($10$ liści).};
+  \end{scope}
+
+\end{tikzpicture}
+\end{center}
 \end{frame}
 
 % Pavlo moment
