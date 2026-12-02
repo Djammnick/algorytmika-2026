@@ -20,12 +20,12 @@
 \begin{frame}[t]{4.3 Obsługa zapytania $(XY)[I,J]$}
     \small
     \begin{enumerate}[<+->]
-        \item Wyznaczamy kafelek zawierający pozycję $(I,J)$, zbiór $Q$ odpowiadający iloczynowi blokowemu oraz output string $w$.
+        \item Wyznaczamy kafelek zawierający pozycję $(I,J)$, zbiór $Q$ odpowiadający iloczynowi blokowemu oraz słowo wyjściowe $w$.
         \item Dla każdego liścia $\tau$ rzędu $d<t$, który wnosi wkład do $w$, odczytujemy dwie wartości z kodowań i obliczamy ich iloczyn:
         \[
             \Phi_\tau(a)\cdot\Psi_\tau(b).
         \]
-        \item Odczytujemy z drzewa trie wartości wszystkich $\alpha_t$ boxes odpowiadających $w$.
+        \item Odczytujemy z drzewa trie wartości wszystkich $\alpha_t$ pudełek odpowiadających $w$.
     \end{enumerate}
     \pause
     \begin{block}{Wynik zapytania -- Lemat 28}
@@ -33,33 +33,33 @@
             \underbrace{\sum_{\substack{\tau\text{ wnosi wkład do }w\\d(\tau)<t}}
                 \Phi_\tau(a)\Psi_\tau(b)}_{\text{obliczane podczas zapytania}}
             +
-            \underbrace{\sum_{\pi\text{ jest boxem }w}\operatorname{val}(\pi)}_{\text{obliczone wcześniej}}
+            \underbrace{\sum_{\pi\text{ jest pudełkiem }w}\operatorname{val}(\pi)}_{\text{obliczone wcześniej}}
             =(XY)[I,J].
         \]
     \end{block}
     \pause
-    Koszt odczytu pojedynczego liścia lub boxa wynosi $O(L)$, zatem czas zapytania to
+    Koszt odczytu pojedynczego liścia lub pudełka wynosi $O(L)$, zatem czas zapytania to
     \[
         O\left(L\sum_{d=0}^{t}\alpha_d\right).
     \]
 \end{frame}
 
-\begin{frame}[t]{4.3 Obliczanie wartości boxes}
+\begin{frame}[t]{4.3 Obliczanie wartości pudełek}
     \small
     \begin{lemma}[Lem.\,29]
-        Liczba wszystkich boxes dla jednego kafelka wynosi co najwyżej
+        Liczba wszystkich pudełek dla jednego kafelka wynosi co najwyżej
         \[
             (m+1)\sum_{d=t}^{m}\beta_d.
         \]
-        Mając dwa kodowania kafelka, możemy obliczyć wartości wszystkich boxes i zapisać je w drzewie trie, wykorzystując $O(L)$ czasu i pamięci na każdy box.
+        Mając dwa kodowania kafelka, możemy obliczyć wartości wszystkich pudełek i zapisać je w drzewie trie, wykorzystując $O(L)$ czasu i pamięci na każde pudełko.
     \end{lemma}
     \pause
     \textbf{Idea dowodu -- programowanie dynamiczne:}
     \begin{itemize}[<+->]
-        \item Obliczamy wartości boxes w kolejności rosnącej liczby gwiazdek.
-        \item Box bez gwiazdek jest liściem $\tau$, którego wartość wynosi $\Phi_\tau(a)\Psi_\tau(b)$.
-        \item Dla boxa $\pi$ z $e\geq 1$ gwiazdkami wybieramy najwyżej położoną gwiazdkę, na poziomie $\ell$.
-        \item Zastępujemy ją kolejno każdym z 10 możliwych symboli $\lambda$, otrzymując boxes z $e-1$ gwiazdkami.
+        \item Obliczamy wartości pudełek w kolejności rosnącej liczby gwiazdek.
+        \item Pudełko bez gwiazdek jest liściem $\tau$, którego wartość wynosi $\Phi_\tau(a)\Psi_\tau(b)$.
+        \item Dla pudełka $\pi$ z $e\geq 1$ gwiazdkami wybieramy najwyżej położoną gwiazdkę, na poziomie $\ell$.
+        \item Zastępujemy ją kolejno każdym z 10 możliwych symboli $\lambda$, otrzymując pudełka z $e-1$ gwiazdkami.
     \end{itemize}
     \pause
     \[
