@@ -1,14 +1,18 @@
 \begin{frame}[t]{4.1 Wyniki}
     \footnotesize
     Niech $\varepsilon^*:=\dfrac{\ln4}{5\ln10}=0.1204\ldots$
+    \pause
     \begin{theorem}[Tw.\,24: struktura danych]
         Dla każdego $\varepsilon<\varepsilon^*$ oraz $q>0$ istnieje $\gamma>0$ takie, że dla danych macierzy $X\in\mathbb Z^{N\times D},Y\in\mathbb Z^{D\times N}$, gdzie $2\le D\le N^\varepsilon$, o elementach o wartości bezwzględnej ograniczonej przez $N^{O(1)}$, możemy przeprowadzić deterministyczne przetwarzanie wstępne w czasie i pamięci $O(N^2\log^2D/D^\gamma)$, po którym dowolny element $(XY)[I,J]$ można obliczyć deterministycznie w czasie $O(D^q\log D)$.
     \end{theorem}
+    \pause
     \begin{theorem}[Tw.\,25: wybrane elementy macierzy]
         Dla każdego $\varepsilon<\varepsilon^*$ oraz $\kappa>0$ istnieje $\gamma>0$ takie, że jeśli dodatkowo dany jest zbiór $W$, gdzie $|W|\le N^2/D^\kappa$, to wszystkie elementy $(XY)[I,J]$, $(I,J)\in W$, można obliczyć deterministycznie w czasie $O(N^2\log^2D/D^\gamma)$.
     \end{theorem}
+    \pause
     Tw.\,25 wynika z tw.\,24 poprzez wykonanie jednego zapytania dla każdej pozycji z $W$ oraz zrównoważenie czasu przetwarzania wstępnego i łącznego czasu zapytań. Czynniki logarytmiczne można wyeliminować, zmniejszając $\gamma$ o połowę (stosując tw.\,24 z parametrem $q/2$). Dla $D=1$ oszacowania są trywialne. Wartość $\varepsilon^*$ stanowi granicę stosowalności tej techniki, co wyjaśniono w sekcji 4.4.
 \end{frame}
+
 
 \begin{frame}[t]{Tabela 2: konkretne wartości parametrów (każdy wiersz odpowiada $c=L/m$)}
     \footnotesize
@@ -25,9 +29,11 @@
             10.5 & .114 & .0007 & .0022 & .0043 & .0052 & .0089 & .0114 & .0007 & .0022 & .0052 & .0087 & .0129\\\bottomrule
         \end{tabular}
     \end{center}
+    \pause
     \small
     \begin{itemize}
         \item Większe $c$ oznacza większe $\gamma$, ale mniejsze $\varepsilon$ (wymiar wewnętrzny mnożenia macierzy musi być mniejszy). Dłuższy czas zapytania lub mniejszy zbiór $W$ pozwala uzyskać większe $\gamma$. Wartości zaokrąglono w dół.
+        \pause
         \item W kolumnie $q=0.43$ przyjmujemy $t=m/9$ ($q=0.4277\ldots$): $c=19$ daje tw.\,5 ($\gamma=1/18$), natomiast $c=21$ daje wn.\,26. Tw.\,5 odpowiada wartości dla $c=19,q=0.43$ przy $\kappa=\tfrac12$.
     \end{itemize}
 \end{frame}
@@ -37,13 +43,16 @@
     \begin{theorem}[Tw.\,5]
         Niech $D\ge 4$ będzie potęgą liczby 4 oraz $N\ge D^{18}$. Dla danych macierzy $X\in\mathbb Z^{N\times D}$ i $Y\in\mathbb Z^{D\times N}$, których elementy są liczbami całkowitymi o wartości bezwzględnej co najwyżej $N^{O(1)}$, oraz zbioru $W$ zawierającego co najwyżej $N^2/\sqrt D$ pozycji macierzy $N\times N$, wszystkie elementy $(XY)[I,J]$, $(I,J)\in W$, można obliczyć deterministycznie w czasie $O(N^2\log^2D/D^{1/18})$.
     \end{theorem}
+    \pause
     W tabeli 2 przedstawiono różne dobory parametrów dla twierdzeń 24 i 25. W szczególności:
     \begin{itemize}
         \item $c=19,\ q=0.43$: odpowiada twierdzeniu 5 dla zbioru $W$ zawierającego co najwyżej $N^2/\sqrt D$ wybranych elementów, czyli $\kappa=\frac12$.
         \item $c=21,\ q=0.43$: odpowiada parametrom wykorzystywanym we wprowadzeniu oraz w redukcjach w sekcjach 3 i 5.
     \end{itemize}
-    W drugim przypadku rząd przełączania (ang. switching order) wynosi $t=m/9$, tak jak w sekcji 2, a czynniki logarytmiczne zostają wchłonięte przez wykładniki potęgowe.
+    W drugim przypadku switching order wynosi $t=m/9$, tak jak w sekcji 2, a czynniki logarytmiczne zostają wchłonięte przez wykładniki potęgowe.
+    \pause
     \begin{corollary}[Wn.\,26: przypadek wykorzystywany w sekcjach 3 i 5]
 Jeżeli $N\ge D^{18}$, to przetwarzanie wstępne wymaga $O(N^2/D^{0.063})$ czasu i pamięci, a obliczenie pojedynczego elementu zajmuje $O(D^{0.437})$ czasu. Zatem wszystkie elementy odpowiadające pozycjom z $W$ można obliczyć w czasie $O(|W|D^{0.437}+N^2/D^{0.063})$, czyli $O(N^2/D^{0.063})$, gdy $|W|\le N^2/\sqrt D$.
     \end{corollary}
 \end{frame}
+
