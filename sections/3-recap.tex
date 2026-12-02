@@ -1,6 +1,6 @@
 \begin{frame}[t]{Powtórka z rozdz.\,2: Tożsamość Schönhagego}
     \begin{itemize}
-        \item \textbf{1 poziom rekursji:} 10 termów ($\Pz$ oraz $P_{ij}$ dla $1 \le i,j \le 3$) oblicza jednocześnie iloczyn zewnętrzny $3 \times 1 \cdot 1 \times 3$ oraz iloczyn skalarny $1 \times 4 \cdot 4 \times 1$ (błędy $\hat{p}_{ij}, \hat{q}_{ij}$ eliminujemy biorąc najniższy stopień wielomianu).
+        \item \textbf{1 poziom rekursji:} 10 termów ($\Pz$ oraz $P_{ij}$ dla $1 \le i,j \le 3$) oblicza jednocześnie iloczyn zewnętrzny $3 \times 1 \cdot 1 \times 3$ oraz iloczyn skalarny $1 \times 4 \cdot 4 \times 1$. Błąd \(E\) okazuje się być nieistotny.
         \item Tylko $P_{ij}$ wnosi wkład do $z_{ij}$, natomiast \textbf{każdy} z 10 termów wnosi wkład do $z_0$.
         \item<2-> \textbf{$L$ poziomów rekursji:} wyniki indeksujemy napisami wyjściowymi
         \[
@@ -18,7 +18,7 @@
         \item Jest $K = \binom{L}{m}$ zbiorów $Q$, więc jedno wywołanie może obliczyć $K$ iloczynów $(X_Q Y_Q)$ rozmiaru $N_0 \times N_0$.
         \item<2-> \textbf{Podział macierzy $X, Y$ na kafelki:}
         \begin{itemize}
-            \item Dzielimy wiersze $X$ i kolumny $Y$ na pasy szerokości $K_0 N_0$ ($K_0 = \lfloor \sqrt{K} \rfloor$), a wymiar wewnętrzny na $N/D$ warstw grubości $D$.
+            \item Dzielimy wiersze $X$ i kolumny $Y$ na pasy szerokości $K_0 N_0$ ($K_0 = \lfloor \sqrt{K} \rfloor$).
             \item Wewnątrz jednego kafelka przypisujemy każdemu z $K_0^2 \le K$ bloków inny zbiór $Q$ (niewykorzystane $Q$ zerujemy). Suma po $N/D$ warstwach daje pełny blok macierzy $XY$.
         \end{itemize}
         \item<3-> \textbf{Kluczowa własność kodowań:} lewe kodowania $\Ph_\tau(X)$ zależą \emph{wyłącznie} od pasa wierszy $X$, a prawe $\Ps_\tau(Y)$ \emph{wyłącznie} od pasa kolumn $Y$ — liczymy je raz na pas i współdzielimy między kafelkami.
