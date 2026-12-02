@@ -9,7 +9,7 @@
 
 \textbf{Kostka \(\pi^w\) słowa wyjściowego $w$}: $\ast$ na każdym poziomie, na którym $w$ ma $z_0$ (poziomy z $Q$), oraz $\Pij$ tam, gdzie $w$ ma $z_{ij}$.
 
-W takim przypadku okazuje się, że ta kostka wyznacza wszystkie liście, które wnoszą wkład do \(\tau\).
+W takim przypadku okazuje się, że ta kostka wyznacza wszystkie liście, które wnoszą wkład do \(w\).
 
 \begin{align*}
     \val(\pi^w) = \sum_{\tau\text{ liść }\pi}\Ph_\tau(a)\,\Ps_\tau(b) = \sum_{\tau\text{ daje wkład do }w}\Ph_\tau(a)\,\Ps_\tau(b) = (X_QY_Q)[w]
@@ -149,7 +149,6 @@ a jej pozostałe $L-f$ symboli należy do dziewięciu składników $\Pij$.
 \end{frame}
 
 \begin{frame}[t]{Znajdowanie pudełka danego liścia}
-\small
 Niech $\tau$ wchodzi w skład $w$ i ma rząd $\ge t$. Przeglądamy poziomy z $Q$ \emph{od najwyższego w dół}; zatrzymujemy się po napotkaniu $t$ poziomów ze składnikiem $\ne\Pz$. Pudełko liścia $\tau$ jest równe $\tau$ wszędzie poza tym, że \textbf{każdy poziom z $Q$ poniżej poziomu zatrzymania otrzymuje gwiazdkę}.
 
 \medskip
@@ -159,8 +158,12 @@ Niech $\tau$ wchodzi w skład $w$ i ma rząd $\ge t$. Przeglądamy poziomy z $Q$
 \item $\tau$ wybiera $\Pz,P_{23},\Pz,P_{11}$: stop na $\ell_2$. Pudełko $=\ast\ P_{23}\ \Pz\ P_{11}$.
 \end{itemize}
 
-\medskip
-\textbf{Symbolicznie.} Dla $\tau$ rzędu $\ge t$ wchodzącego w skład $w$:
+\end{frame}
+
+% Pavlo moment
+
+\begin{frame}[t]{Symboliczna definicja pudełka}
+Dla $\tau$ rzędu $\ge t$ wchodzącego w skład $w$:
 \begin{align*}
 Z&:=\{\ell\in Q:\tau_\ell=\Pz\}&&\text{(poziomy, na których $\tau$ wybiera }\Pz\text{; ,,zero'')}\\
 V&:=Z\cup\{\text{najniższe }m-t-|Z|\text{ poziomów z }Q\setminus Z\}&&(Z\text{ uzupełnione od dołu})\\

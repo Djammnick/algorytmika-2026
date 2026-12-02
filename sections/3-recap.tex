@@ -19,7 +19,7 @@
         \item<2-> \textbf{Podział macierzy $X, Y$ na kafelki:}
         \begin{itemize}
             \item Dzielimy wiersze $X$ i kolumny $Y$ na pasy szerokości $K_0 N_0$ ($K_0 = \lfloor \sqrt{K} \rfloor$).
-            \item Wewnątrz jednego kafelka przypisujemy każdemu z $K_0^2 \le K$ bloków inny zbiór $Q$ (niewykorzystane $Q$ zerujemy). Suma po $N/D$ warstwach daje pełny blok macierzy $XY$.
+            \item Wewnątrz jednego kafelka przypisujemy każdemu z $K_0^2 \le K$ bloków inny zbiór $Q$ (niewykorzystane $Q$ zerujemy).
         \end{itemize}
         \item<3-> \textbf{Kluczowa własność kodowań:} lewe kodowania $\Ph_\tau(X)$ zależą \emph{wyłącznie} od pasa wierszy $X$, a prawe $\Ps_\tau(Y)$ \emph{wyłącznie} od pasa kolumn $Y$ — liczymy je raz na pas i współdzielimy między kafelkami.
     \end{itemize}
@@ -93,7 +93,7 @@
         \item<2-> \textbf{Rząd liścia $d$:} liczba poziomów $\ell \in Q$, na których $\tau_\ell \ne \Pz$ (wybiera $P_{ij}$).
         \begin{itemize}
             \item $d = 0$: \textbf{liść prywatny} (same $\Pz$ na $Q$) — należy tylko do jednego $w$.
-            \item $\alpha_d = \binom{m}{d} 9^d$ — liście rzędu $d$ dla \textbf{jednego} $w$ (rośnie z $d$).
+            \item $\alpha_d = \binom{m}{d} 9^d$ — liście rzędu $d$ dla \textbf{jednego} $w$.
             \item $\beta_d = \binom{L}{m-d} 9^{L-m+d} \le \rho^d M$ — wszystkie liście rzędu $d$ w \textbf{kafelku} (maleje geometrycznie dla $\rho = \frac{9m}{L-m+1} < 1$, gdzie $M = K N_0^2$).
         \end{itemize}
     \end{itemize}
