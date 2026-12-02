@@ -160,32 +160,6 @@ Niech $\tau$ wchodzi w skład $w$ i ma rząd $\ge t$. Przeglądamy poziomy z $Q$
 
 \end{frame}
 
-% Pavlo moment
-
-\begin{frame}[t]{Symboliczna definicja pudełka}
-Dla $\tau$ rzędu $\ge t$ wchodzącego w skład $w$:
-\begin{align*}
-Z&:=\{\ell\in Q:\tau_\ell=\Pz\}&&\text{(poziomy, na których $\tau$ wybiera }\Pz\text{; ,,zero'')}\\
-V&:=Z\cup\{\text{najniższe }m-t-|Z|\text{ poziomów z }Q\setminus Z\}&&(Z\text{ uzupełnione od dołu})\\
-F_V&:=\{\ell\in Q:\ell<\min(Q\setminus V)\}&&\text{(poziomy nieosiągnięte; ,,wolne'')}
-\end{align*}
-$|V|=m-t$: $V$ to cały zbiór $Q$ z wyjątkiem $t$ poziomów, na których napotkaliśmy składnik $\ne\Pz$. Dla dowolnego $V\subseteq Q$ przyjmujemy $F_V:=Q$, gdy $V=Q$: $F_V$ to najdłuższy odcinek początkowy zbioru $Q$ zawarty w $V$.
-\end{frame}
-
-\begin{frame}[t]{Pudełka słowa wyjściowego $w$}
-\small
-Dla $V\subseteq Q$ o mocy $|V|=m-t$ niech $\mathcal B_V$ oznacza zbiór $9^t$ kostek $\pi$ takich, że
-$$\pi_\ell=\begin{cases}\ast&\ell\in F_V\\ \Pz&\ell\in V\setminus F_V\\ \text{jeden z dziewięciu składników }\Pij&\ell\in Q\setminus V\\ \text{składnik }\Pij\text{ dla }w_\ell=z_{ij}&\ell\notin Q.\end{cases}$$
-\begin{itemize}
-\item Każda z nich jest pudełkiem: (i) $|V|=m-t$ symboli to $\Pz$ lub $\ast$; (ii) gwiazdki znajdują się poniżej symboli $\Pz$, ponieważ $F_V$ jest odcinkiem początkowym $Q$. Ma ono $10^{|F_V|}$ liści.
-\item \textbf{Pudełka słowa $w$} to suma wszystkich $\mathcal B_V$ dla $|V|=m-t$. Pudełkiem liścia $\tau$ jest to pudełko w $\mathcal B_V$, które na $Q\setminus V$ ma składniki takie jak $\tau$. ($\mathcal B_V$ zależy od $w$, co pomijamy w zapisie.)
-\item \textbf{Zliczanie.} Istnieje $\binom m{m-t}$ zbiorów $V$, a więc $\binom mt9^t=\alpha_t$ pudełek: dokładnie tyle samo, ile liści rzędu $t$ wchodzących w skład $w$. Istotnie, dla takiego liścia bierzemy najniższy poziom z $Q$, na którym wybiera on $\ne\Pz$, i wstawiamy gwiazdki na wszystkich niższych poziomach z $Q$ (na wszystkich poziomach, gdy $t=0$): jest to bijekcja na zbiór pudełek słowa $w$.
-\end{itemize}
-\begin{alertblock}{Warte uwagi}
-Te $\alpha_t$ pudełek pokrywa \emph{każdy} liść rzędu od $t$ do $m$, mimo że jest ich tylko tyle, ile liści rzędu dokładnie $t$.
-\end{alertblock}
-\end{frame}
-
 \begin{frame}[t]{Rysunek 10: pudełka słowa $w$ dla $m=4$, $t=2$}
 \small
 \begin{center}
@@ -207,32 +181,230 @@ $\{\ell_3,\ell_4\}$ & $\Pij$ & $\Pij$ & $\Pz$ & $\Pz$ & $\{\ell_3,\ell_4\}$ & $1
 \end{itemize}
 \end{frame}
 
-% Lematy 27 i 28
+% Pavlo moment
 
-\begin{frame}[t]{Lemma 27: every leaf of order $\ge t$ lies in exactly one box}
+\begin{frame}[t]{Symboliczna definicja pudełka}
+  \footnotesize
+  Dla $\tau$ rzędu $\ge t$ wchodzącego w skład $w$:
+  \begin{align*}
+    Z&:=\{\ell\in Q:\tau_\ell=\Pz\}
+    &&\text{(poziomy, na których $\tau$ wybiera $\Pz$)}\\
+    V&:=Z\cup\{\text{najniższe }m-t-|Z|
+    \text{ poziomów z }Q\setminus Z\}
+    &&\text{($Z$ uzupełnione od dołu)}\\
+    F_V&:=\{\ell\in Q:\ell<\min(Q\setminus V)\}
+    &&\text{(poziomy wolne)}
+  \end{align*}
+
+  $|V|=m-t$. Zbiór $F_V$ jest najdłuższym odcinkiem
+  początkowym zbioru $Q$ zawartym w $V$.
+  Gdy $V=Q$, przyjmujemy $F_V:=Q$.
+
+  \pause
+  \medskip
+  \textbf{Przykład:} $m=8,\ t=4,\ Q=\{1,\ldots,8\}$.
+
+  \begin{center}
+    \begin{tikzpicture}[
+      x=0.55cm,
+      y=0.55cm,
+      cell/.style={
+        draw,
+        minimum width=0.47cm,
+        minimum height=0.47cm,
+        inner sep=0pt
+      },
+      font=\scriptsize
+    ]
+
+      % Q
+      \node[left] at (-0.5,0) {$Q$};
+      \foreach \i in {1,...,8}{
+        \node[cell] at (\i,0) {$\i$};
+      }
+
+      % Z
+      \node[left] at (-0.5,-1) {$Z$};
+      \foreach \i in {1,...,8}{
+        \node[cell,draw=gray] at (\i,-1) {$\i$};
+      }
+      \foreach \i in {2,5}{
+        \node[cell,fill=blue!30] at (\i,-1) {$\i$};
+      }
+      \node[right] at (9,-1) {$Z=\{2,5\}$};
+
+      % V
+      \uncover<3->{
+        \node[left] at (-0.5,-2.5) {$V$};
+        \foreach \i in {1,...,8}{
+          \node[cell,draw=gray] at (\i,-2.5) {$\i$};
+        }
+        \foreach \i in {2,5}{
+          \node[cell,fill=blue!30] at (\i,-2.5) {$\i$};
+        }
+        \foreach \i in {1,3}{
+          \node[cell,fill=green!30] at (\i,-2.5) {$\i$};
+        }
+        \draw[->,thick] (0,-1.2)--(0,-2.2);
+        \node[right,align=left] at (9,-2.5)
+          {$V=\{1,2,3,5\}$\\
+        Dodajemy $m-t-|Z|=2$ poziomy.};
+      }
+
+      % F_V
+      \uncover<4->{
+        \node[left] at (-0.5,-4) {$F_V$};
+        \foreach \i in {1,...,8}{
+          \node[cell,draw=gray] at (\i,-4) {$\i$};
+        }
+        \foreach \i in {1,2,3}{
+          \node[cell,fill=orange!35] at (\i,-4) {$\i$};
+        }
+        \draw[->,thick] (0,-2.7)--(0,-3.7);
+        \node[right,align=left] at (9,-4)
+          {$F_V=\{1,2,3\}$\\
+        Zatrzymujemy się przed $4\notin V$.};
+      }
+
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{Pudełka słowa wyjściowego $w$}
 \small
-A leaf choosing $\Pz$ on the set $Z$ is in a box of $\mathcal B_V$ iff it picks $\Pz$ at every level of $V\setminus F_V$ and at no level of $Q\setminus V$, i.e.\ iff $V\setminus F_V\subseteq Z\subseteq V$ (and then in exactly the one box with its terms on $Q\setminus V$).
-\begin{lemma}[27]
-Let $|Q|=m$, $0\le t\le m$. For every $Z\subseteq Q$ with $|Z|\le m-t$ there is \textbf{exactly one} $V\subseteq Q$, $|V|=m-t$, with $V\setminus F_V\subseteq Z\subseteq V$: namely $Z$ together with the $m-t-|Z|$ lowest levels of $Q\setminus Z$.
-\end{lemma}
-\emph{Proof.} Let $|V|=m-t$, $Z\subseteq V$. We show $V\setminus F_V\subseteq Z$ $\iff$ $V\setminus Z$ consists of the lowest levels of $Q\setminus Z$, which determines $V$.
+Dla $V\subseteq Q$ o mocy $|V|=m-t$ niech $\mathcal B_V$ oznacza zbiór $9^t$ kostek $\pi$ takich, że
+$$\pi_\ell=\begin{cases}\ast&\ell\in F_V\\ \Pz&\ell\in V\setminus F_V\\ \text{jeden z dziewięciu składników }\Pij&\ell\in Q\setminus V\\ \text{składnik }\Pij\text{ dla }w_\ell=z_{ij}&\ell\notin Q.\end{cases}$$
 \begin{itemize}
-\item If $V=Q$: both hold ($F_V=Q$ so $V\setminus F_V=\emptyset$; and $V\setminus Z=Q\setminus Z$).
-\item Otherwise let $\ell$ be the lowest level of $Q\setminus V$. Then $F_V$ = levels of $Q$ below $\ell$, so $V\setminus F_V\subseteq Z$ says every level of $V\setminus Z$ is below $\ell$. As $Q\setminus Z$ is the disjoint union of $V\setminus Z$ and $Q\setminus V$, and all of $Q\setminus V$ is $\ge\ell$, this holds iff $V\setminus Z$ consists of the lowest levels of $Q\setminus Z$. \qed
+\item Każda z nich jest pudełkiem: (i) $|V|=m-t$ symboli to $\Pz$ lub $\ast$; (ii) gwiazdki znajdują się poniżej symboli $\Pz$, ponieważ $F_V$ jest odcinkiem początkowym $Q$. Ma ono $10^{|F_V|}$ liści.
+\item \textbf{Pudełka słowa $w$} to suma wszystkich $\mathcal B_V$ dla $|V|=m-t$.
+\item \textbf{Zliczanie.} Istnieje $\binom m{m-t}$ zbiorów $V$, a więc $\binom mt9^t=\alpha_t$ pudełek: dokładnie tyle samo, ile liści rzędu $t$ wchodzących w skład $w$. Istotnie, dla takiego liścia bierzemy najniższy poziom z $Q$, na którym wybiera on $\ne\Pz$, i wstawiamy gwiazdki na wszystkich niższych poziomach z $Q$ (na wszystkich poziomach, gdy $t=0$): jest to bijekcja na zbiór pudełek słowa $w$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Lemma 28: an output entry = few products + few box values}
-\small
-\begin{lemma}[28]
-Let $w$ be an output string with inner set $Q$. The leaves of order $\ge t$ contributing to $w$ are exactly the leaves of the boxes in $\bigcup_{|V|=m-t}\mathcal B_V$, each in exactly one of them. Hence
-$$(X_QY_Q)[w]=\sum_{\substack{\tau\text{ contributing to }w\\\text{of order}<t}}\Ph_\tau(a)\Ps_\tau(b)\;+\sum_{\substack{V\subseteq Q\\|V|=m-t}}\ \sum_{\pi\in\mathcal B_V}\val(\pi),$$
-a sum of $\sum_{d=0}^{t-1}\alpha_d$ products and $\alpha_t$ values of boxes.
-\end{lemma}
-\emph{Proof.}
-\begin{itemize}
-\item A leaf of a box of $\mathcal B_V$ agrees with the private leaf outside $Q$, so it contributes to $w$, and picks $\Pz$ at most $|V|=m-t$ times: order $\ge t$.
-\item Conversely a leaf of order $\ge t$ contributing to $w$ picks $\Pz$ on some $Z\subseteq Q$, $|Z|\le m-t$; it lies in a box of $\mathcal B_V$ iff $V\setminus F_V\subseteq Z\subseteq V$, and then in exactly one such box. By Lemma 27 exactly one $V$ qualifies.
-\item Count: $\binom m{m-t}9^t=\binom mt9^t=\alpha_t$ boxes. \qed
-\end{itemize}
+\begin{frame}[t]{Każdy liść rzędu $\geq t$ należy do dokładnie jednego pudełka}
+    \small
+    Rozważmy liść $\tau$ wnoszący wkład do słowa wyjściowego $w$.
+    Niech
+    \[
+        Z=\{\ell\in Q:\tau_\ell=\Pz\}.
+    \]
+    \pause
+    Liść $\tau$ należy do jednego z pudełek zbioru $\mathcal{B}_V$
+    wtedy i tylko wtedy, gdy:
+    \begin{itemize}
+        \item na każdym poziomie z $V\setminus F_V$ wybiera $\Pz$,
+        \item na żadnym poziomie z $Q\setminus V$ nie wybiera $\Pz$,
+        \item na poziomach z $F_V$ może wybierać dowolny składnik.
+    \end{itemize}
+    \pause
+    Zatem warunek przynależności do pudełka z $\mathcal{B}_V$ ma postać:
+    \[
+        \boxed{V\setminus F_V\subseteq Z\subseteq V.}
+    \]
+    \pause
+    Ponadto $\tau$ należy do dokładnie jednego pudełka ze zbioru
+    $\mathcal{B}_V$, wyznaczonego przez składniki $\tau$
+    na poziomach z $Q\setminus V$.
+    \pause
+    \begin{block}{Co pozostaje udowodnić?}
+        Dla każdego $Z\subseteq Q$, gdzie $|Z|\leq m-t$,
+        istnieje dokładnie jeden zbiór $V$ o mocy $m-t$,
+        który spełnia powyższy warunek. Jest to zbiór $Z$
+        uzupełniony od dołu (Lemat 27).
+    \end{block}
+\end{frame}
+
+% Lematy 27 i 28
+
+\begin{frame}[t]{Lemat 27: Jednoznaczność wyboru zbioru $V$}
+    \small
+    \begin{lemma}[Lem.\,27]
+        Niech $Q$ będzie zbiorem $m$ poziomów oraz $0\leq t\leq m$.
+        Dla każdego $Z\subseteq Q$, takiego że $|Z|\leq m-t$,
+        istnieje dokładnie jeden zbiór $V\subseteq Q$,
+        dla którego $|V|=m-t$ oraz
+        \[
+            V\setminus F_V\subseteq Z\subseteq V.
+        \]
+        Jest to zbiór $Z$ uzupełniony o $m-t-|Z|$
+        najniższych poziomów z $Q\setminus Z$.
+    \end{lemma}
+    \pause
+    \textbf{Dowód.}
+    Niech $V\subseteq Q$, $|V|=m-t$ oraz $Z\subseteq V$.
+    Pokażemy, że
+    \[
+        V\setminus F_V\subseteq Z
+        \iff
+        V\setminus Z\text{ zawiera }m-t-|Z|
+        \text{ najniższych poziomów z }Q\setminus Z.
+    \]
+    \pause
+    \begin{itemize}
+        \item Jeżeli $V=Q$, oba warunki są spełnione:
+        $F_V=Q$, więc $V\setminus F_V=\emptyset\subseteq Z$,
+        oraz $V\setminus Z=Q\setminus Z$.
+        \pause
+        \item W przeciwnym przypadku niech
+        $\ell=\min(Q\setminus V)$. Z definicji
+        $F_V=\{i\in Q:i<\ell\}$. Zatem
+        \[
+            V\setminus F_V\subseteq Z
+            \iff V\setminus Z\subseteq F_V.
+        \]
+        \[
+            Q\setminus Z=(V\setminus Z)\,\dot\cup\,(Q\setminus V).
+        \]
+    \end{itemize}
+    To jednoznacznie wyznacza $V$. \hfill $\square$
+\end{frame}
+
+\begin{frame}[t]{Lemat 28: Rozkład wartości słowa wyjściowego}
+    \small
+    \begin{lemma}[Lem.\,28]
+        Niech $w$ będzie słowem wyjściowym o zbiorze wewnętrznym $Q$.
+        Liście rzędu co najmniej $t$, wnoszące wkład do $w$,
+        są dokładnie liśćmi pudełek ze zbioru
+        \[
+            \bigcup_{\substack{V\subseteq Q\\|V|=m-t}}\mathcal{B}_V,
+        \]
+        przy czym każdy z nich należy do dokładnie jednego pudełka.
+        Zatem
+        \[
+            (X_QY_Q)[w]
+            =
+            \sum_{\substack{\tau\text{ wnosi wkład do }w\\
+            d(\tau)<t}}
+            \Phi_\tau(a)\Psi_\tau(b)
+            +
+            \sum_{\substack{V\subseteq Q\\|V|=m-t}}
+            \sum_{\pi\in\mathcal{B}_V}
+            \operatorname{val}(\pi).
+        \]
+    \end{lemma}
+\end{frame}
+
+\begin{frame}[t]{Lemat 28: Dowód}
+    \small
+    \begin{itemize}[<+->]
+        \item Każdy liść pudełka z $\mathcal{B}_V$ jest zgodny
+        z liściem prywatnym słowa $w$ poza zbiorem $Q$,
+        a więc wnosi wkład do $w$.
+        Ponadto wybiera $\Pz$ co najwyżej $|V|=m-t$ razy,
+        zatem jego rząd wynosi co najmniej $t$.
+
+        \item Odwrotnie, niech $\tau$ będzie liściem rzędu
+        co najmniej $t$, wnoszącym wkład do $w$.
+        Wówczas wybiera $\Pz$ na zbiorze poziomów
+        $Z\subseteq Q$, gdzie $|Z|\leq m-t$.
+
+        \item Liść $\tau$ należy do dokładnie jednego pudełka
+        z $\mathcal{B}_V$ wtedy i tylko wtedy, gdy
+        \[
+            V\setminus F_V\subseteq Z\subseteq V.
+        \]
+
+        \item Na mocy lematu 27 istnieje dokładnie jeden zbiór
+        $V$ spełniający ten warunek. \hfill $\square$
+    \end{itemize}
 \end{frame}
