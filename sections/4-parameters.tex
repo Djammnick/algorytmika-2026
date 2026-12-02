@@ -1,21 +1,29 @@
-\begin{frame}[t]{Parametry: Rozdział 2 $\to$ Rozdział 4}
-\scriptsize
+\begin{frame}[t]{Parametry (1/2): Konstrukcja rekursji i zliczanie liści}
+\small
+\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{lp{6.5cm}p{3.5cm}}
     \toprule
     \textbf{symbol} & \textbf{znaczenie} & \textbf{Rozdz.\,2 $\to$ Rozdz.\,4}\\\midrule
-    \multicolumn{3}{l}{\textit{\textbf{Konstrukcja rekursji i zliczanie liści}}}\\
     $m,\ D=4^m$ & poziomy wewnętrzne; wymiar wewnętrzny & \\
     $L,\ c=L/m$ & poziomy rekursji; stosunek do $m$ & $L=19m \to L=cm,\ c>10$\\
     $N_0=3^{L-m}$ & wymiar boku pojedynczego bloku $X_Q Y_Q$ & \\
     $K=\binom{L}{m},\ M=KN_0^2$ & liczba iloczynów w kafelku; liczba pól w kafelku & \\
     $\alpha_d=\binom{m}{d}9^d$ & liście rzędu $d$ wnoszące wkład do jednego pola & \\
     $\beta_d=\binom{L}{m-d}9^{L-m+d}$ & wszystkie liście rzędu $d$ w kafelku & $\beta_d \le 2^{-d}M \to \le \rho^d M$\\
-    $\rho=\frac{9m}{L-m+1}$ & iloraz spadku liczby liści: $\beta_d/\beta_{d-1} \le \rho$ & $\rho < \tfrac{1}{2} \to \rho < 1$\\\midrule
-    \multicolumn{3}{l}{\onslide<2->{\textit{\textbf{Próg podziału i wykładniki złożoności}}}}\\
-    \onslide<2->{$t$} & \onslide<2->{\textbf{switching order}: zapytanie liczy $d<t$, preprocessing $d\ge t$} & \onslide<2->{$t=m/9 \to t=\theta m,\ \theta \in (0, 0.9)$}\\
-    \onslide<2->{$\gamma$} & \onslide<2->{czas preprocessingu $\tilde{O}(N^2 / D^\gamma)$} & \onslide<2->{$\tfrac{1}{18} \to$ Tabela 2}\\
-    \onslide<2->{$\varepsilon$} & \onslide<2->{zakres wymiaru wewnętrznego $D \le N^\varepsilon$} & \onslide<2->{$\tfrac{1}{18} \to \varepsilon < R_c(\gamma) < 0.1204\dots$}\\
-    \onslide<2->{$q,\ \kappa$} & \onslide<2->{zapytanie $\tilde{O}(D^q)$ (Rozdz.\,4) / $|W|\le N^2/D^\kappa$ (Rozdz.\,2)} & \onslide<2->{$\kappa=\tfrac{1}{2} \to q$ z Tabeli 2}\\\bottomrule
+    $\rho=\frac{9m}{L-m+1}$ & iloraz spadku liczby liści: $\beta_d/\beta_{d-1} \le \rho$ & $\rho < \tfrac{1}{2} \to \rho < 1$\\\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{Parametry (2/2): Próg podziału i wykładniki złożoności}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lp{6.5cm}p{3.5cm}}
+    \toprule
+    \textbf{symbol} & \textbf{znaczenie} & \textbf{Rozdz.\,2 $\to$ Rozdz.\,4}\\\midrule
+    $t$ & \textbf{switching order}: zapytanie liczy $d<t$, preprocessing $d\ge t$ & $t=m/9 \to t=\theta m,\ \theta \in (0, 0.9)$\\
+    $\gamma$ & czas preprocessingu $\tilde{O}(N^2 / D^\gamma)$ & $\tfrac{1}{18} \to$ Tabela 2\\
+    $\varepsilon$ & zakres wymiaru wewnętrznego $D \le N^\varepsilon$ & $\tfrac{1}{18} \to \varepsilon < R_c(\gamma) < 0.1204\dots$\\
+    $q,\ \kappa$ & zapytanie $\tilde{O}(D^q)$ (Rozdz.\,4) / $|W|\le N^2/D^\kappa$ (Rozdz.\,2) & $\kappa=\tfrac{1}{2} \to q$ z Tabeli 2\\\bottomrule
 \end{tabular}
 \end{frame}
 

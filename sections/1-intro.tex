@@ -17,13 +17,11 @@
 \end{frame}
 
 \begin{frame}[t]{Co zmieni rozdział 4?}
-  \small
-    W rozdziale 2 dla pewnego \emph{znanego} zbioru \(W\) pól macierzy \(XY\) (\(X \in \mathbb Z^{N \times D}, Y \in \mathbb Z^{D \times N}\)) przy użyciu \emph{przyciętej rekursji}.
-    Rozszerzymy to podejście w następujące sposoby:
+    Rozszerzymy podejście z rozdziału 2 w następujące sposoby:
 \begin{enumerate}
-\item \textbf{Struktura danych.} Przeprowadzimy preprocessing w czasie \(\ll N^2\) (szybciej, niż wypisanie wyniku) i odpowiemy na dowolne pytanie o wartość pola w czasie \(\ll D\) (szybciej, niż obliczenie pola).
-\item \textbf{Wolne parametry.} W rozdziale 2 na przykłąd przyjęliśmy głębokość rekursji \(L=19m\) i ``switching order'' \(t=m/9\). Dzisiaj pozwolimy na zmianę parametrów, aby uzyskać kompromis między oszczędnością czasu, czasem zapytania, a grubością macierzy.
-\item \textbf{Zapytania online.} Poprzednio rozważaliśmy uprzednio znany zbiór zapytań \(W\) rozmiaru co najwyżej \(\frac{N^2}{\sqrt{D}}\). Dzisiaj zezwolimy na dowolne zapytania, także nieznane poprzednio.
+  \item \textbf{Struktura danych.} Przeprowadzimy preprocessing w czasie \(\ll N^2\) (szybciej, niż wypisanie wyniku) i odpowiemy na dowolne pytanie o wartość pola w czasie \(\ll D\) (szybciej, niż obliczenie pola).
+  \item \textbf{Wolne parametry.} W rozdziale 2 na przykłąd przyjęliśmy głębokość rekursji \(L=19m\) i ``switching order'' \(t=m/9\). Dzisiaj pozwolimy na zmianę parametrów, aby uzyskać kompromis między oszczędnością czasu, czasem zapytania, a grubością macierzy.
+  \item \textbf{Zapytania online.} Poprzednio rozważaliśmy uprzednio znany zbiór zapytań \(W\) rozmiaru co najwyżej \(\frac{N^2}{\sqrt{D}}\). Dzisiaj zezwolimy na dowolne zapytania, także nieznane poprzednio.
 \end{enumerate}
 \medskip
 

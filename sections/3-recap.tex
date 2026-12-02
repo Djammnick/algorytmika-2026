@@ -1,17 +1,3 @@
-\begin{frame}[t]{Recap of Section 2 (vocabulary used throughout)}
-\footnotesize
-\begin{itemize}
-\item \textbf{Schönhage's identity}: 10 terms $\Pz,P_{ij}$ ($1\le i,j\le3$) compute a $3\times1\cdot1\times3$ outer product and a $1\times4\cdot4\times1$ inner product at once. Only $P_{ij}$ contributes to $z_{ij}$; \emph{every} term contributes to $z_0$.
-\item \textbf{Leaf} $\tau=\tau_1\cdots\tau_L$: term chosen at each of $L$ recursion levels ($10^L$ leaves). Level $\ell$ is \emph{lower} than $\ell'$ if $\ell<\ell'$. Each leaf multiplies two numbers $\Ph_\tau(a)\cdot\Ps_\tau(b)$ (the \emph{product at $\tau$}).
-\item \textbf{Output string} $w$ with \textbf{inner set} $Q$ ($|Q|=m$): $z_0$ at the $m$ levels of $Q$, some $z_{ij}$ elsewhere. It indexes the entry $(X_QY_Q)[w]$ of an $N_0\times D\times N_0$ product, $N_0=3^{L-m}$, $D=4^m$.
-\item A leaf \textbf{contributes to} $w$ if it picks $P_{ij}$ where $w$ has $z_{ij}$ (free choice on $Q$): $\;(X_QY_Q)[w]=\sum_{\tau\text{ contributing to }w}\Ph_\tau(a)\Ps_\tau(b)$. That is $10^m$ leaves.
-\item \textbf{Private leaf} of $w$: picks $\Pz$ at every level of $Q$; shared with no other output.
-\item \textbf{Order} of a leaf $=m-\#\{\text{levels where it picks }\Pz\}$. Leaves of order $d$ contributing to one $w$: $\alpha_d=\binom md 9^d$. Leaves of order $d$ in a tile: $\beta_d=\binom{L}{m-d}9^{L-m+d}$; $\beta_0=M$.
-\item \textbf{Tile}: $K_0=\lfloor\sqrt K\rfloor$ row blocks $\times$ $K_0$ column blocks, $K=\binom Lm$, $M=KN_0^2$ outputs; \textbf{encoding} of a band = array of $10^L$ numbers $\Ph_\tau$ (or $\Ps_\tau$), computed once per band and shared by all tiles.
-\end{itemize}
-\textbf{Intuition ($\alpha_d$ vs $\beta_d$):} high-order leaves are more numerous \emph{per output} ($\alpha_d$ grows) but each is shared by many outputs, so there are few in total ($\beta_d$ decays). This is the lever for the whole section.
-\end{frame}
-
 \begin{frame}[t]{Powtórka z rozdz.\,2: Tożsamość Schönhagego}
     \begin{itemize}
         \item \textbf{1 poziom rekursji:} 10 termów ($\Pz$ oraz $P_{ij}$ dla $1 \le i,j \le 3$) oblicza jednocześnie iloczyn zewnętrzny $3 \times 1 \cdot 1 \times 3$ oraz iloczyn skalarny $1 \times 4 \cdot 4 \times 1$ (błędy $\hat{p}_{ij}, \hat{q}_{ij}$ eliminujemy biorąc najniższy stopień wielomianu).
@@ -37,6 +23,60 @@
         \end{itemize}
         \item<3-> \textbf{Kluczowa własność kodowań:} lewe kodowania $\Ph_\tau(X)$ zależą \emph{wyłącznie} od pasa wierszy $X$, a prawe $\Ps_\tau(Y)$ \emph{wyłącznie} od pasa kolumn $Y$ — liczymy je raz na pas i współdzielimy między kafelkami.
     \end{itemize}
+\end{frame}
+
+\begin{frame}{Kafelkowanie: iloczyn $N\times D\times N$ z iloczynów $N_0\times D\times N_0$}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Tniemy $X$ na \textbf{bloki wierszy} po $N_0$ kolejnych wierszy, a $Y$ na \textbf{bloki kolumn} po $N_0$ kolumn.
+          $XY$ składa się z iloczynów blok wierszy $\times$ blok kolumn, każdy kształtu $N_0\times D$ razy $D\times N_0$ (krótko: $N_0\times D\times N_0$).
+        \item<2-> $K_0:=\lfloor\sqrt K\rfloor$. Grupujemy bloki w \textbf{pasy} po $K_0$ kolejnych bloków.
+          \textbf{Kafelek} to pas wierszy wraz z pasem kolumn. Każdy kafelek to \textbf{jedno uruchomienie} funkcji.
+        \item<3-> Ustalamy $K_0^2\le K$ różnych zbiorów $Q$ rozmiaru $m$ (na rysunku $Q_1,\dots,Q_9$), po jednym na iloczyn blokowy w siatce,
+          \emph{takie same w każdym kafelku}. $X_Q$, $Y_Q$ to blok wierszy i blok kolumn iloczynu blokowego z tym $Q$,
+          a dla pozostałych $Q$: $X_Q=Y_Q=0$.
+        \item<4-> Lemat 9: jedno wywołanie liczy wszystkie $K_0^2$ iloczynów kafelka. Wszystkie kafelki dają całe $XY$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.5]
+        % X
+        \draw (0,0) rectangle (0.7,6);
+        \foreach \i in {1,...,5} \draw[szary] (0,\i) -- (0.7,\i);
+        \draw[very thick] (0,3) -- (0.7,3);
+        \node[font=\scriptsize] at (0.35,6.4) {$X$};
+        % Y
+        \draw (1.2,6.5) rectangle (7.2,7.2);
+        \foreach \i in {1,...,5} \draw[szary] ({1.2+\i},6.5) -- ({1.2+\i},7.2);
+        \draw[very thick] (4.2,6.5) -- (4.2,7.2);
+        \node[font=\scriptsize] at (7.6,6.85) {$Y$};
+        % XY
+        \draw[step=1,szary,shift={(1.2,0)}] (0,0) grid (6,6);
+        \draw[very thick] (1.2,0) rectangle (7.2,6);
+        \draw[very thick] (4.2,0) -- (4.2,6); \draw[very thick] (1.2,3) -- (7.2,3);
+        \node[font=\scriptsize,below] at (4.2,0) {$N=6N_0$, \ $K_0=3$: 4 kafelki};
+        \only<2->{
+          \fill[red!15] (0,0) rectangle (0.7,3);
+          \fill[red!15] (1.2,6.5) rectangle (4.2,7.2);
+          \fill[red!15] (1.2,0) rectangle (4.2,3);
+          \draw[step=1,szary,shift={(1.2,0)}] (0,0) grid (3,3);
+          \draw[very thick,chciane] (1.2,0) rectangle (4.2,3);
+        }
+        \only<3->{
+          \foreach \r in {0,1,2} \foreach \c in {0,1,2} {
+            \pgfmathtruncatemacro{\q}{3*\r+\c+1}
+            \node[font=\tiny] at ({1.7+\c},{2.5-\r}) {$Q_{\q}$};
+          }
+        }
+        \node<2->[font=\scriptsize,align=left,anchor=north west] at (0,-0.9)
+          {kafelek: pas wierszy 2 $\times$ pas kolumn 1,\\ $K_0^2=9$ iloczynów blokowych z jednej\\
+           lewej tablicy (pas wierszy) i jednej prawej (pas kolumn)};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \begin{frame}[t]{Powtórka z rozdz.\,2: Liście rekursji i ich rząd}
@@ -72,7 +112,7 @@
     \toprule
     \textbf{składnik} & \textbf{kto wykonuje} & \textbf{dlaczego to działa}\\\midrule
     Kodowania pasm & \textbf{preprocessing} & Zależą tylko od pasów $X$ i $Y$, współdzielone przez wszystkie kafelki.\\[3pt]
-    Liście rzędu $d < t$ & \textbf{zapytanie} & Dla ustalonego $w$ jest ich tylko $\sum_{d<t} \alpha_d$ — czytamy je bezpośrednio.\\[3pt]
+    Liście rzędu $d < t$ & \textbf{zapytanie} & Dla ustalonego $w$ jest ich tylko $\sum_{d<t} \alpha_d$ -- czytamy je bezpośrednio.\\[3pt]
     Liście rzędu $d \ge t$ & \textbf{preprocessing} & Łącznie jest ich mało ($\beta_d \le \rho^d M$), więc grupujemy je w \textbf{pudełka} (liczone przez \textbf{kostki}).\\\bottomrule
     \end{tabular}
     \end{center}}
