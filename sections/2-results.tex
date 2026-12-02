@@ -1,14 +1,49 @@
-\begin{frame}[t]{4.1 The results}
-\footnotesize
-Let $\varepsilon^*:=\dfrac{\ln4}{5\ln10}=0.1204\ldots$
-\begin{theorem}[Thm.\,24: data structure]
-For every $\varepsilon<\varepsilon^*$ and $q>0$ there is $\gamma>0$: given $X\in\mathbb Z^{N\times D},Y\in\mathbb Z^{D\times N}$, $2\le D\le N^\varepsilon$, entries of absolute value $N^{O(1)}$, we can preprocess deterministically in $O(N^2\log^2D/D^\gamma)$ time and space, after which any single $(XY)[I,J]$ is computed deterministically in $O(D^q\log D)$ time.
-\end{theorem}
-\begin{theorem}[Thm.\,25: wanted entries]
-For every $\varepsilon<\varepsilon^*$ and $\kappa>0$ there is $\gamma>0$: given also $W$ with $|W|\le N^2/D^\kappa$, all $(XY)[I,J]$, $(I,J)\in W$, are computed deterministically in $O(N^2\log^2D/D^\gamma)$ time.
-\end{theorem}
-\begin{corollary}[Cor.\,26: the instance used in Sections 3 and 5]
-If $N\ge D^{18}$: preprocessing $O(N^2/D^{0.063})$ time and space, then each entry in $O(D^{0.437})$ time. Hence all of $W$ in $O(|W|D^{0.437}+N^2/D^{0.063})$, which is $O(N^2/D^{0.063})$ whenever $|W|\le N^2/\sqrt D$.
-\end{corollary}
-Thm.\,25 follows from Thm.\,24 by one query per position of $W$, balancing preprocessing and total query time. The $\log$ factors can be removed by halving $\gamma$ (apply Thm.\,24 with $q/2$); for $D=1$ the bounds are trivial. $\varepsilon^*$ is the limit of the technique; it is explained in 4.4.
+\begin{frame}[t]{4.1 Wyniki}
+    \footnotesize
+    Niech $\varepsilon^*:=\dfrac{\ln4}{5\ln10}=0.1204\ldots$
+    \begin{theorem}[Tw.\,24: struktura danych]
+        Dla każdego $\varepsilon<\varepsilon^*$ oraz $q>0$ istnieje $\gamma>0$ takie, że dla danych macierzy $X\in\mathbb Z^{N\times D},Y\in\mathbb Z^{D\times N}$, gdzie $2\le D\le N^\varepsilon$, o elementach o wartości bezwzględnej ograniczonej przez $N^{O(1)}$, możemy przeprowadzić deterministyczne przetwarzanie wstępne w czasie i pamięci $O(N^2\log^2D/D^\gamma)$, po którym dowolny element $(XY)[I,J]$ można obliczyć deterministycznie w czasie $O(D^q\log D)$.
+    \end{theorem}
+    \begin{theorem}[Tw.\,25: wybrane elementy macierzy]
+        Dla każdego $\varepsilon<\varepsilon^*$ oraz $\kappa>0$ istnieje $\gamma>0$ takie, że jeśli dodatkowo dany jest zbiór $W$, gdzie $|W|\le N^2/D^\kappa$, to wszystkie elementy $(XY)[I,J]$, $(I,J)\in W$, można obliczyć deterministycznie w czasie $O(N^2\log^2D/D^\gamma)$.
+    \end{theorem}
+    Tw.\,25 wynika z tw.\,24 poprzez wykonanie jednego zapytania dla każdej pozycji z $W$ oraz zrównoważenie czasu przetwarzania wstępnego i łącznego czasu zapytań. Czynniki logarytmiczne można wyeliminować, zmniejszając $\gamma$ o połowę (stosując tw.\,24 z parametrem $q/2$). Dla $D=1$ oszacowania są trywialne. Wartość $\varepsilon^*$ stanowi granicę stosowalności tej techniki, co wyjaśniono w sekcji 4.4.
+\end{frame}
+
+\begin{frame}[t]{Tabela 2: konkretne wartości parametrów (każdy wiersz odpowiada $c=L/m$)}
+    \footnotesize
+    \begin{center}
+        \begin{tabular}{rr|cccccc|ccccc}
+            \toprule
+            & & \multicolumn{6}{c|}{Tw.\,24: $\gamma$ dla czasu zapytania $D^q$} & \multicolumn{5}{c}{Tw.\,25: $\gamma$ dla $|W|\le N^2/D^\kappa$}\\
+            $c$ & $\varepsilon$ & .10 & .25 & .43 & .50 & .75 & .90 & $\kappa$=.10 & .25 & .50 & .75 & 1.0\\\midrule
+            40 & .029 & .0205 & .0608 & .1175 & .1429 & .2417 & .3095 & .0166 & .0473 & .1060 & .1720 & .2442\\
+            21 & .056 & .0112 & .0331 & \textbf{.0640} & .0778 & .1316 & .1685 & .0099 & .0286 & .0653 & .1074 & .1546\\
+            19 & .062 & .0097 & .0287 & \textbf{.0555} & .0675 & .1142 & .1463 & .0087 & .0253 & .0578 & .0954 & .1379\\
+            15 & .079 & .0061 & .0183 & .0354 & .0430 & .0728 & .0932 & .0057 & .0168 & .0389 & .0646 & .0941\\
+            12 & .099 & .0028 & .0083 & .0160 & .0195 & .0330 & .0423 & .0027 & .0080 & .0186 & .0312 & .0459\\
+            10.5 & .114 & .0007 & .0022 & .0043 & .0052 & .0089 & .0114 & .0007 & .0022 & .0052 & .0087 & .0129\\\bottomrule
+        \end{tabular}
+    \end{center}
+    \small
+    \begin{itemize}
+        \item Większe $c$ oznacza większe $\gamma$, ale mniejsze $\varepsilon$ (wymiar wewnętrzny mnożenia macierzy musi być mniejszy). Dłuższy czas zapytania lub mniejszy zbiór $W$ pozwala uzyskać większe $\gamma$. Wartości zaokrąglono w dół.
+        \item W kolumnie $q=0.43$ przyjmujemy $t=m/9$ ($q=0.4277\ldots$): $c=19$ daje tw.\,5 ($\gamma=1/18$), natomiast $c=21$ daje wn.\,26. Tw.\,5 odpowiada wartości dla $c=19,q=0.43$ przy $\kappa=\tfrac12$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{4.1 Wyniki -- przypadki szczególne}
+    \footnotesize
+    \begin{theorem}[Tw.\,5]
+        Niech $D\ge 4$ będzie potęgą liczby 4 oraz $N\ge D^{18}$. Dla danych macierzy $X\in\mathbb Z^{N\times D}$ i $Y\in\mathbb Z^{D\times N}$, których elementy są liczbami całkowitymi o wartości bezwzględnej co najwyżej $N^{O(1)}$, oraz zbioru $W$ zawierającego co najwyżej $N^2/\sqrt D$ pozycji macierzy $N\times N$, wszystkie elementy $(XY)[I,J]$, $(I,J)\in W$, można obliczyć deterministycznie w czasie $O(N^2\log^2D/D^{1/18})$.
+    \end{theorem}
+    W tabeli 2 przedstawiono różne dobory parametrów dla twierdzeń 24 i 25. W szczególności:
+    \begin{itemize}
+        \item $c=19,\ q=0.43$: odpowiada twierdzeniu 5 dla zbioru $W$ zawierającego co najwyżej $N^2/\sqrt D$ wybranych elementów, czyli $\kappa=\frac12$.
+        \item $c=21,\ q=0.43$: odpowiada parametrom wykorzystywanym we wprowadzeniu oraz w redukcjach w sekcjach 3 i 5.
+    \end{itemize}
+    W drugim przypadku rząd przełączania (ang. switching order) wynosi $t=m/9$, tak jak w sekcji 2, a czynniki logarytmiczne zostają wchłonięte przez wykładniki potęgowe.
+    \begin{corollary}[Wn.\,26: przypadek wykorzystywany w sekcjach 3 i 5]
+Jeżeli $N\ge D^{18}$, to przetwarzanie wstępne wymaga $O(N^2/D^{0.063})$ czasu i pamięci, a obliczenie pojedynczego elementu zajmuje $O(D^{0.437})$ czasu. Zatem wszystkie elementy odpowiadające pozycjom z $W$ można obliczyć w czasie $O(|W|D^{0.437}+N^2/D^{0.063})$, czyli $O(N^2/D^{0.063})$, gdy $|W|\le N^2/\sqrt D$.
+    \end{corollary}
 \end{frame}
