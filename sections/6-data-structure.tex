@@ -1,0 +1,252 @@
+\begin{frame}[t]{4.3 Struktura danych}
+    \small
+    \textbf{Przypomnienie z sekcji 2:}
+    \begin{itemize}
+        \item Iloczyn $XY$ dzielimy na kafelki o wymiarach $K_0N_0\times K_0N_0$, gdzie $K_0=\lfloor\sqrt K\rfloor$.
+        \item Jeden kafelek zawiera $K_0^2$ iloczynów blokowych $X_QY_Q$, każdy z własnym zbiorem $Q$.
+        \item Dla każdego pasa wierszy i pasa kolumn obliczamy kodowanie zawierające $10^L$ wartości.
+        \item Kodowanie danego pasa jest współdzielone przez wszystkie kafelki, które z niego korzystają.
+    \end{itemize}
+    \pause
+    \begin{block}{Trzy elementy struktury danych}
+        \begin{enumerate}[<+->]
+            \item Lista $K_0^2$ zbiorów $Q$, wspólna dla wszystkich kafelków.
+            \item Kodowania wszystkich pasów wierszy i kolumn: $\Phi_\tau(a)$ oraz $\Psi_\tau(b)$.
+            \item Wartości wszystkich boxes dla każdego kafelka, przechowywane w drzewie trie.
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}[t]{4.3 Obsługa zapytania $(XY)[I,J]$}
+    \small
+    \begin{enumerate}[<+->]
+        \item Wyznaczamy kafelek zawierający pozycję $(I,J)$, zbiór $Q$ odpowiadający iloczynowi blokowemu oraz output string $w$.
+        \item Dla każdego liścia $\tau$ rzędu $d<t$, który wnosi wkład do $w$, odczytujemy dwie wartości z kodowań i obliczamy ich iloczyn:
+        \[
+            \Phi_\tau(a)\cdot\Psi_\tau(b).
+        \]
+        \item Odczytujemy z drzewa trie wartości wszystkich $\alpha_t$ boxes odpowiadających $w$.
+    \end{enumerate}
+    \pause
+    \begin{block}{Wynik zapytania -- Lemat 28}
+        \[
+            \underbrace{\sum_{\substack{\tau\text{ wnosi wkład do }w\\d(\tau)<t}}
+                \Phi_\tau(a)\Psi_\tau(b)}_{\text{obliczane podczas zapytania}}
+            +
+            \underbrace{\sum_{\pi\text{ jest boxem }w}\operatorname{val}(\pi)}_{\text{obliczone wcześniej}}
+            =(XY)[I,J].
+        \]
+    \end{block}
+    \pause
+    Koszt odczytu pojedynczego liścia lub boxa wynosi $O(L)$, zatem czas zapytania to
+    \[
+        O\left(L\sum_{d=0}^{t}\alpha_d\right).
+    \]
+\end{frame}
+
+\begin{frame}[t]{4.3 Obliczanie wartości boxes}
+    \small
+    \begin{lemma}[Lem.\,29]
+        Liczba wszystkich boxes dla jednego kafelka wynosi co najwyżej
+        \[
+            (m+1)\sum_{d=t}^{m}\beta_d.
+        \]
+        Mając dwa kodowania kafelka, możemy obliczyć wartości wszystkich boxes i zapisać je w drzewie trie, wykorzystując $O(L)$ czasu i pamięci na każdy box.
+    \end{lemma}
+    \pause
+    \textbf{Idea dowodu -- programowanie dynamiczne:}
+    \begin{itemize}[<+->]
+        \item Obliczamy wartości boxes w kolejności rosnącej liczby gwiazdek.
+        \item Box bez gwiazdek jest liściem $\tau$, którego wartość wynosi $\Phi_\tau(a)\Psi_\tau(b)$.
+        \item Dla boxa $\pi$ z $e\geq 1$ gwiazdkami wybieramy najwyżej położoną gwiazdkę, na poziomie $\ell$.
+        \item Zastępujemy ją kolejno każdym z 10 możliwych symboli $\lambda$, otrzymując boxes z $e-1$ gwiazdkami.
+    \end{itemize}
+    \pause
+    \[
+        \boxed{\operatorname{val}(\pi)=
+            \sum_{\lambda}\operatorname{val}(\pi[\ell\leftarrow\lambda])}
+    \]
+\end{frame}
+
+\begin{frame}[t]{4.3 Wpływ switching order na złożoność}
+    \footnotesize
+    Niech
+    \[
+        \rho:=\frac{9m}{L-m+1}<1,
+        \qquad L\geq 10m.
+    \]
+    \pause
+    Przypomnijmy, że liść rzędu $d$ zawiera $m-d$ symboli $P_0$, a na każdej z pozostałych $L-m+d$ pozycji może wystąpić jeden z 9 innych symboli. Zatem
+    \[
+        \beta_d=\binom{L}{m-d}9^{L-m+d},
+        \qquad \beta_0=M.
+    \]
+    \pause
+    Dla $1\leq d\leq m$ otrzymujemy
+    \[
+        \frac{\beta_d}{\beta_{d-1}}
+        =\frac{\binom{L}{m-d}9^{L-m+d}}
+        {\binom{L}{m-d+1}9^{L-m+d-1}}
+        =9\cdot\frac{m-d+1}{L-m+d}
+        \leq\frac{9m}{L-m+1}=\rho.
+    \]
+    \pause
+    Stąd $\beta_d\leq\rho^d\beta_0=\rho^dM$, a korzystając z sumy szeregu geometrycznego:
+    \[
+        \sum_{d=t}^{m}\beta_d
+        \leq M\sum_{d=t}^{m}\rho^d
+        \leq M\frac{\rho^t}{1-\rho}.
+    \]
+    \pause
+    \begin{block}{Kompromis między preprocessingiem a czasem zapytania}
+        \begin{itemize}
+            \item Większe $t$: mniej boxes do obliczenia podczas preprocessingu, ale więcej pracy podczas zapytania.
+            \item Mniejsze $t$: więcej boxes do obliczenia podczas preprocessingu, ale szybsze zapytania.
+        \end{itemize}
+    \end{block}
+    \pause
+    Im bliżej $c=L/m$ znajduje się wartości 10, tym wolniej maleje liczba liści $\beta_d$.
+\end{frame}
+
+
+\begin{frame}[t]{4.3 Złożoność struktury danych}
+    \footnotesize
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{3pt}
+    \setlength{\belowdisplayshortskip}{3pt}
+    \begin{theorem}[Tw.\,30]
+        Niech $m\geq 1$, $D=4^m$, $L\geq 10m$, $0\leq t\leq m$ oraz $N\geq\sqrt K N_0$. Dla danych macierzy $X\in\mathbb Z^{N\times D}$ i $Y\in\mathbb Z^{D\times N}$, których elementy mają wartości bezwzględne co najwyżej $N^{O(1)}$, możemy przeprowadzić deterministyczny preprocessing w czasie i pamięci
+        \[
+            O\left(\frac{N^2}{M}\cdot Lm\frac{M\rho^t}{1-\rho}
+                 +\frac{N}{\sqrt K N_0}\cdot 10^L\right)
+            =O\left(Lm\frac{\rho^t}{1-\rho}N^2+
+                  \frac{N\cdot 10^L}{\sqrt K N_0}\right).
+        \]
+        Następnie dowolny element $(XY)[I,J]$ można obliczyć w czasie
+        \[
+            O\left(L\sum_{d=0}^{t}\alpha_d\right).
+        \]
+    \end{theorem}
+    \pause
+    \textbf{Łączny koszt dla zbioru pozycji $W$:}
+    \[
+        O\left(
+             \underbrace{L|W|\sum_{d=0}^{t}\alpha_d}_{\text{zapytania}}
+             +
+             \underbrace{Lm\frac{\rho^t}{1-\rho}N^2}_{\text{boxes}}
+             +
+             \underbrace{\frac{N\cdot 10^L}{\sqrt K N_0}}_{\text{kodowania}}
+        \right).
+    \]
+\end{frame}
+
+\begin{frame}[t]{4.4 Dobór parametrów -- Wniosek 26 (1/2)}
+    \small
+    \textbf{Cel:} zastosować twierdzenie 30 dla $N\geq D^{18}$.
+    \pause
+    \begin{block}{Wybór parametrów}
+        \[
+            m=\lceil\log_4D\rceil,\qquad
+            L=21m,\qquad
+            t=\left\lceil\frac{m}{9}\right\rceil.
+        \]
+        Uzupełniamy macierze zerami, tak aby wymiar wewnętrzny był równy $4^m$. Nie zmienia to wartości iloczynu $XY$.
+    \end{block}
+    \pause
+    \begin{itemize}
+        \item \textbf{Boxes:}
+        $\rho=\frac{9m}{20m+1}<\frac{9}{20}$, zatem
+        \[
+            \rho^t\leq\left(\frac{9}{20}\right)^{m/9}=D^{-\gamma},
+            \qquad \gamma=\frac{\ln(20/9)}{9\ln4}=0.0640\ldots
+        \]
+        \pause
+        \item \textbf{Zapytania:} ponieważ $9^d\leq72^t8^{-d}$ dla $d\leq t$, mamy
+        \[
+            \sum_{d=0}^{t}\alpha_d
+            =\sum_{d=0}^{t}\binom{m}{d}9^d
+            \leq72^t\sum_{d=0}^{m}\binom{m}{d}8^{-d}
+            =72^t\left(\frac98\right)^m<72D^q,
+        \]
+        gdzie $q=\frac{\ln(72\cdot(9/8)^9)}{9\ln4}=0.4277\ldots$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{4.4 Dobór parametrów -- Wniosek 26 (2/2)}
+    \small
+    \textbf{Kodowania:} wystarczy wykazać, że
+    \[
+        \frac{D^\gamma\cdot10^L}{\sqrt K N_0}\leq N
+        \quad\Longrightarrow\quad
+        \frac{N\cdot10^L}{\sqrt K N_0}\leq\frac{N^2}{D^\gamma},
+        \qquad N\geq\sqrt K N_0.
+    \]
+    Warunek ten wynika z założenia $N\geq D^{18}$.
+    \pause
+    \begin{block}{Otrzymane oszacowania}
+        \begin{itemize}
+            \item Boxes: $O(m^2N^2/D^\gamma)$.
+            \item Kodowania: $O(N^2/D^\gamma)$.
+            \item Pojedyncze zapytanie: $O(mD^q)$.
+        \end{itemize}
+        gdzie $\gamma=0.0640\ldots$ oraz $q=0.4277\ldots$
+    \end{block}
+    \pause
+    Po wchłonięciu czynników logarytmicznych przez wykładniki potęgowe otrzymujemy:
+    \[
+        \boxed{\text{Preprocessing: }O(N^2/D^{0.063})}
+        \qquad
+        \boxed{\text{Zapytanie: }O(D^{0.437})}
+    \]
+\end{frame}
+\begin{frame}[t]{4.4 Ogólny dobór parametrów -- Wniosek 31}
+    \footnotesize
+    Definiujemy funkcję entropii:
+    \[
+        H(x):=-x\ln x-(1-x)\ln(1-x).
+    \]
+    \pause
+    Definiujemy również funkcję określającą dopuszczalny zakres $\varepsilon$:
+    \[
+        R_c(\gamma):=\frac{\ln4}{\ln\Lambda}
+        =\frac{\ln4}{c\ln10-\frac12cH(1/c)-(c-1)\ln3+\gamma\ln4}.
+    \]
+    \pause
+    \begin{corollary}[Wn.\,31]
+        Niech $c>10$, $0<\theta<0.9$ oraz $\rho_c:=9/(c-1)$. Definiujemy
+        \[
+            \gamma:=\frac{\theta\ln(1/\rho_c)}{\ln4}>0,
+            \qquad
+            q:=\frac{H(\theta)+\theta\ln9}{\ln4}.
+        \]
+        Dla danych macierzy $X\in\mathbb Z^{N\times D}$ i $Y\in\mathbb Z^{D\times N}$, których elementy mają wartości bezwzględne co najwyżej $N^{O(1)}$, gdzie $2\leq D\leq N^\varepsilon$ oraz $\varepsilon<R_c(\gamma)$, możemy przeprowadzić deterministyczny preprocessing w czasie i pamięci $O(N^2\log^2D/D^\gamma)$, a następnie obliczyć dowolny element $(XY)[I,J]$ deterministycznie w czasie $O(D^q\log D)$.
+
+        Stałe ukryte w notacji $O(\cdot)$ zależą od $c$, $\theta$ oraz $\varepsilon$.
+    \end{corollary}
+    \pause
+    Ponadto, gdy $c$ maleje do 10, wartość $R_c(0)$ rośnie do
+    \[
+        \varepsilon^*=\frac{\ln4}{5\ln10}=0.1204\ldots
+    \]
+\end{frame}
+
+\begin{frame}[t]{4.4 Ogólny dobór parametrów -- Wniosek 32}
+    \small
+    \begin{corollary}[Wn.\,32]
+        Niech $c,\theta,\gamma,q,X,Y,D,\varepsilon$ będą takie jak we wniosku 31 oraz niech $\kappa>0$. Dla każdego zbioru $W$ zawierającego co najwyżej $N^2/D^\kappa$ pozycji macierzy $N\times N$, wszystkie elementy $(XY)[I,J]$, $(I,J)\in W$, można obliczyć deterministycznie w czasie
+        \[
+            O\left(N^2\log^2D\left(D^{-\gamma}+D^{q-\kappa}\right)\right).
+        \]
+        Otrzymujemy oszczędność o czynnik $D^{\min\{\gamma,\kappa-q\}}$ względem rozmiaru iloczynu $N^2$, z dokładnością do czynników logarytmicznych.
+    \end{corollary}
+    \pause
+    \textbf{Skąd wynika to oszacowanie?}
+    \[
+        O\left(
+             \underbrace{\frac{N^2\log^2D}{D^\gamma}}_{\text{preprocessing}}
+             +
+             \underbrace{\frac{N^2}{D^\kappa}\cdot D^q\log D}_{\text{zapytania}}
+        \right).
+    \]
+\end{frame}
