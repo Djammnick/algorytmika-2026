@@ -19,8 +19,10 @@
 \languagepath{Polish}
 
 \theoremstyle{plain}
-\newtheorem*{twierdzenie}{Twierdzenie}
-\newtheorem*{lemat}{Lemat}
+
+\newcommand{\numer}{}
+\newtheorem*{twX}{Twierdzenie~\numer}
+\newenvironment{twierdzenie}[1]{\renewcommand{\numer}{#1}\begin{twX}}{\end{twX}}
 
 \colorlet{chciane}{red!80!black}
 \colorlet{szary}{black!35}
