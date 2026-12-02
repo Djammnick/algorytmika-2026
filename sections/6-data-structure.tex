@@ -12,7 +12,7 @@
         \begin{enumerate}[<+->]
             \item Lista $K_0^2$ zbiorów $Q$, wspólna dla wszystkich kafelków.
             \item Kodowania wszystkich pasów wierszy i kolumn: $\Phi_\tau(a)$ oraz $\Psi_\tau(b)$.
-            \item Wartości wszystkich boxes dla każdego kafelka, przechowywane w drzewie trie.
+            \item Wartości wszystkich pudełek dla każdego kafelka, przechowywane w drzewie trie.
         \end{enumerate}
     \end{block}
 \end{frame}
@@ -100,8 +100,8 @@
     \pause
     \begin{block}{Kompromis między preprocessingiem a czasem zapytania}
         \begin{itemize}
-            \item Większe $t$: mniej boxes do obliczenia podczas preprocessingu, ale więcej pracy podczas zapytania.
-            \item Mniejsze $t$: więcej boxes do obliczenia podczas preprocessingu, ale szybsze zapytania.
+            \item Większe $t$: mniej pudełek do obliczenia podczas preprocessingu, ale więcej pracy podczas zapytania.
+            \item Mniejsze $t$: więcej pudełek do obliczenia podczas preprocessingu, ale szybsze zapytania.
         \end{itemize}
     \end{block}
     \pause
@@ -134,7 +134,7 @@
         O\left(
              \underbrace{L|W|\sum_{d=0}^{t}\alpha_d}_{\text{zapytania}}
              +
-             \underbrace{Lm\frac{\rho^t}{1-\rho}N^2}_{\text{boxes}}
+             \underbrace{Lm\frac{\rho^t}{1-\rho}N^2}_{\text{pudełka}}
              +
              \underbrace{\frac{N\cdot 10^L}{\sqrt K N_0}}_{\text{kodowania}}
         \right).
@@ -155,7 +155,7 @@
     \end{block}
     \pause
     \begin{itemize}
-        \item \textbf{Boxes:}
+        \item \textbf{Pudełka:}
         $\rho=\frac{9m}{20m+1}<\frac{9}{20}$, zatem
         \[
             \rho^t\leq\left(\frac{9}{20}\right)^{m/9}=D^{-\gamma},
@@ -186,7 +186,7 @@
     \pause
     \begin{block}{Otrzymane oszacowania}
         \begin{itemize}
-            \item Boxes: $O(m^2N^2/D^\gamma)$.
+            \item Pudełka: $O(m^2N^2/D^\gamma)$.
             \item Kodowania: $O(N^2/D^\gamma)$.
             \item Pojedyncze zapytanie: $O(mD^q)$.
         \end{itemize}
