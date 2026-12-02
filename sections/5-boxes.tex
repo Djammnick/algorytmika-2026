@@ -12,7 +12,7 @@
 W takim przypadku okazuje się, że ta kostka wyznacza wszystkie liście, które wnoszą wkład do \(w\).
 
 \begin{align*}
-    \val(\pi^w) = \sum_{\tau\text{ liść }\pi}\Ph_\tau(a)\,\Ps_\tau(b) = \sum_{\tau\text{ daje wkład do }w}\Ph_\tau(a)\,\Ps_\tau(b) = (X_QY_Q)[w]
+    \val(\pi^w) = \sum_{\tau\text{ liść }\pi^w}\Ph_\tau(a)\,\Ps_\tau(b) = \sum_{\tau\text{ daje wkład do }w}\Ph_\tau(a)\,\Ps_\tau(b) = (X_QY_Q)[w]
 \end{align*}
 
 \end{frame}
@@ -130,14 +130,14 @@ Każdy liść \textbf{małego rzędu} \(<t\) będzie stanowić osobną część,
 \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Definicja pudełka (i dlaczego gwiazdka obejmuje $\Pz$)}
+\begin{frame}[t]{Definicja pudełka}
 \small
 Znając \(0 \le t \le m\) chcemy zbierać w pudełkach tylko liście rzędu \(\ge t\), tzn.\ liście wybierające \(\Pz\) co najwyżej \(m-t\) razy.
 
 \begin{definition}
 \textbf{Pudełko} to kostka $\pi$ taka, że (i) co najwyżej \(m-t\) jej symboli to \(\Pz\) lub \(\ast\), oraz (ii) każda gwiazdka znajduje się na niższym poziomie niż każde \(\Pz\). Czytając według rosnących poziomów, jej symbole \(\Pz\) oraz gwiazdki mają postać
 \begin{align*}
-    \underbrace{\ast\cdots\ast}_{e}\ \cdots \underbrace{\Pz\cdots\Pz}_{f-e},\qquad 0\le e\le f\le m-t
+    \underbrace{\ast\cdots\ast}_{e}\ \underbrace{\Pz\cdots\Pz}_{f-e},\qquad 0\le e\le f\le m-t
 \end{align*}
 a jej pozostałe $L-f$ symboli należy do dziewięciu składników $\Pij$.
 \end{definition}
