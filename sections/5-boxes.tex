@@ -1,109 +1,194 @@
-\begin{frame}[t]{4.2 Cubes: every output entry is the value of a cube}
-\small
-A \textbf{cube} is a string $\pi=\pi_1\cdots\pi_L$ whose symbols are the ten terms or a star $\ast$. Its leaves: replace each $\ast$ by any of the ten terms; $e$ stars give $10^e$ leaves (no star = a single leaf). Its \textbf{value} is
-$$\val(\pi):=\sum_{\tau\text{ leaf of }\pi}\Ph_\tau(a)\,\Ps_\tau(b).$$
-The cube $\pi^w$ of an output string $w$: $\ast$ at each level where $w$ has $z_0$ (levels of $Q$), and $\Pij$ where $w$ has $z_{ij}$. Then $(X_QY_Q)[w]=\val(\pi^w)$.
+\begin{frame}[t]{Kostki}
+\textbf{Kostka} to słowo $\pi=\pi_1\cdots\pi_L$, którego symbolami są dziesięć składników \(P_{ij}, P_0\) lub \textit{gwiazdka} $\ast$. Każdą $\ast$ zastępujemy dowolnym z dziesięciu składników; $e$ gwiazdek daje $10^e$ liści (brak gwiazdek = pojedynczy liść). Jej \textbf{wartość} to
+\begin{align*}
+    \val(\pi):=\sum_{\tau\text{ liść }\pi}\Ph_\tau(a)\,\Ps_\tau(b).
+\end{align*}
 
-\begin{block}{Strategy}
-Cut $\pi^w$ into parts that are again cubes, each leaf in exactly one part: $\;(X_QY_Q)[w]=\val(\pi^w)=\sum_{\text{parts }\pi\text{ of }\pi^w}\val(\pi)$, where the value of a part is \emph{shared} by all outputs having it as a part.
+\pause
+\vspace{0.6em}
+
+\textbf{Kostka \(\pi^w\) słowa wyjściowego $w$}: $\ast$ na każdym poziomie, na którym $w$ ma $z_0$ (poziomy z $Q$), oraz $\Pij$ tam, gdzie $w$ ma $z_{ij}$.
+
+W takim przypadku okazuje się, że ta kostka wyznacza wszystkie liście, które wnoszą wkład do \(\tau\).
+
+\begin{align*}
+    \val(\pi^w) = \sum_{\tau\text{ liść }\pi}\Ph_\tau(a)\,\Ps_\tau(b) = \sum_{\tau\text{ daje wkład do }w}\Ph_\tau(a)\,\Ps_\tau(b) = (X_QY_Q)[w]
+\end{align*}
+
+\end{frame}
+
+\begin{frame}[t]{Podejście}
+
+\begin{block}{Strategia}
+Rozcinamy $\pi^w$ na części będące również kostkami, tak aby każdy liść należał do dokładnie jednej części: $\;(X_QY_Q)[w]=\val(\pi^w)=\sum_{\text{części }\pi\text{ kostki }\pi^w}\val(\pi)$, gdzie wartość części jest \emph{współdzielona} przez wszystkie wyjścia zawierające ją jako część.
 \end{block}
-Two kinds of parts: each leaf of \textbf{small order} is a part on its own; leaves of \textbf{large order} are grouped into larger parts, the \textbf{boxes}.
+
+Każdy liść \textbf{małego rzędu} \(<t\) będzie stanowić osobną część, a liście \textbf{dużego rzędu} są grupowane w większe części - \textbf{pudełka}.
 
 \medskip
-\textbf{Why order matters:} a leaf of larger order contributes to more output entries, so grouping it with others pays off more. A leaf of order $d$ contributes to $\binom{L-m+d}{d}$ outputs.
+\textbf{Dlaczego rząd ma znaczenie:} liść wyższego rzędu wchodzi w skład większej liczby elementów wyjściowych, więc grupowanie go z innymi bardziej się opłaca. Liść rzędu $d$ wchodzi w skład $\binom{L-m+d}{d}$ wyrazów wyjściowych.
 \end{frame}
 
-\begin{frame}[t]{Example: the cube of $w=z_0z_{21}z_0$ ($L=3$, $Q=\{1,3\}$, $m=2$, $t=1$)}
-\footnotesize
-\begin{columns}[T]
-\begin{column}{.5\textwidth}
+\begin{frame}[t]{Przykład: kostka słowa $w=z_0z_{21}z_0$ ($L=3$, $Q=\{1,3\}$, $m=2$, $t=1$)}
+\vspace{-0.4em}
 \begin{center}
-\begin{tikzpicture}[x=3.6mm,y=3.6mm]
-\foreach \c in {0,...,9}{\foreach \r in {0,...,9}{
- \pgfmathtruncatemacro{\o}{(\c>0)+(\r>0)}
- \ifnum\o=0 \def\f{black}\else\ifnum\o=1 \def\f{gray}\else\def\f{white}\fi\fi
- \draw[fill=\f] (\c,-\r) rectangle ++(.8,-.8);}}
-\foreach \r in {1,...,9}{\draw[orange,thick] (-.15,{-\r+.15}) rectangle (9.95,{-\r-.95});}
-\foreach \c in {1,...,9}{\draw[teal,thick] ({\c-.15},.15) rectangle ({\c+.95},-.95);}
-\node[rotate=90,font=\tiny] at (-1.2,-4.5) {level 3 term: $\Pz,P_{11},\dots,P_{33}$};
-\node[font=\tiny] at (4.9,1.3) {level 1 term: $\Pz,P_{11},\dots,P_{33}$ (level 2 is fixed to $P_{21}$)};
-\end{tikzpicture}\\[2pt]
-black: order 0 (private leaf), gray: order 1, white: order 2
+\resizebox{0.80\textwidth}{!}{%
+\begin{tikzpicture}[
+  tnode/.style={draw=black!75, fill=blue!10, rounded corners=2pt,
+    minimum width=0.58cm, minimum height=0.33cm, inner sep=1pt, font=\footnotesize},
+  tline/.style={draw=black!55, line width=0.5pt}
+]
+  % Korzeń i szyna rozdzielająca na poziom 1
+  \node[tnode] (root) at (4.275, 2.25) {root};
+  \draw[tline] (root.south) -- (4.275, 1.82);
+  \draw[tline] (0, 1.82) -- (8.55, 1.82);
+
+  % Poziom 1 (Q) oraz Poziom 2 (poza Q)
+  \node[anchor=east, font=\footnotesize] at (-0.65, 1.42) {poziom $1 \in Q$};
+  \node[anchor=east, font=\footnotesize] at (-0.65, 0.72) {poziom $2 \notin Q$};
+  \node[anchor=west, align=left, font=\footnotesize] at (9.15, 0.72)
+    {$P_{21}$ to wyraz $w$\\[-1pt]na poziomie $2$};
+
+  \foreach \c/\lbl in {0/\Pz, 1/P_{11}, 2/P_{12}, 3/P_{13}, 4/P_{21},
+                       5/P_{22}, 6/P_{23}, 7/P_{31}, 8/P_{32}, 9/P_{33}} {
+    \node[tnode] (l1-\c) at (\c*0.95, 1.42) {$\lbl$};
+    \node[tnode] (l2-\c) at (\c*0.95, 0.72) {$P_{21}$};
+    \draw[tline] (\c*0.95, 1.82) -- (l1-\c.north);
+    \draw[tline] (l1-\c.south) -- (l2-\c.north);
+  }
+
+  % Zewnętrzna ramka kostki oraz pionowe linie drzewa
+  \draw[draw=gray!70, rounded corners=3pt, thick] (-0.42, 0.24) rectangle (8.97, -3.48);
+  \foreach \c in {0,...,9} {
+    \draw[tline] (l2-\c.south) -- (\c*0.95, -3.24);
+  }
+
+  % 9 pudełek jednoelementowych (wiersz P_0) oraz 9 pudełek wierszowych (P_11..P_33)
+  \foreach \c in {1,...,9} {
+    \draw[draw=orange!80!black, fill=orange!32, rounded corners=2pt, line width=0.55pt]
+      (\c*0.95 - 0.23, 0.14) rectangle (\c*0.95 + 0.23, -0.14);
+  }
+  \foreach \r in {1,...,9} {
+    \draw[draw=orange!80!black, fill=orange!32, rounded corners=2pt, line width=0.55pt]
+      (-0.26, -\r*0.36 + 0.14) rectangle (8.81, -\r*0.36 - 0.14);
+  }
+
+  % Siatka 10x10 liści pokolorowana według rzędu (0, 1, 2)
+  \foreach \c in {0,...,9} {
+    \foreach \r in {0,...,9} {
+      \pgfmathtruncatemacro{\ord}{(\c>0)+(\r>0)}
+      \ifnum\ord=0 \def\lfill{black!85}\else
+        \ifnum\ord=1 \def\lfill{gray!70}\else
+          \def\lfill{white}\fi\fi
+      \draw[draw=black!80, fill=\lfill, line width=0.45pt]
+        (\c*0.95 - 0.105, -\r*0.36 + 0.105) rectangle (\c*0.95 + 0.105, -\r*0.36 - 0.105);
+    }
+  }
+
+  % Przerywana ramka jednego poddrzewa (kolumna P_12)
+  \draw[dashed, thick, rounded corners=3pt, draw=black!85]
+    (2*0.95 - 0.36, 1.68) rectangle (2*0.95 + 0.36, -3.42);
+
+  % Etykieta liścia prywatnego
+  \node[anchor=south east, font=\footnotesize, inner sep=1pt] (priv) at (-0.18, 0.34) {liść prywatny};
+  \draw[-{Stealth[length=1.8mm]}, line width=0.55pt] (priv.south east) -- (-0.11, 0.11);
+
+  % Etykiety wierszy po lewej stronie i klamra poziomu 3
+  \foreach \r/\lbl in {0/\Pz, 1/P_{11}, 2/P_{12}, 3/P_{13}, 4/P_{21},
+                       5/P_{22}, 6/P_{23}, 7/P_{31}, 8/P_{32}, 9/P_{33}} {
+    \node[anchor=east, font=\footnotesize, inner sep=1pt] at (-0.52, -\r*0.36) {$\lbl$};
+  }
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}, line width=0.6pt]
+    (-1.18, 0.10) -- (-1.18, -3.34)
+    node[midway, left=5pt, font=\footnotesize] {poziom $3 \in Q$};
+
+  % Etykiety pudełek po prawej stronie
+  \node[anchor=west, font=\footnotesize] at (9.15, 0.0) {9 pudełek $P_{ij} P_{21} \Pz$};
+  \draw[decorate, decoration={brace, amplitude=4pt}, line width=0.6pt]
+    (9.15, -0.26) -- (9.15, -3.34)
+    node[midway, right=5pt, align=left, font=\footnotesize] {9 pudełek\\[-1pt]$\ast\, P_{21} P_{ij}$};
+
+  % Podpisy i legenda pod diagramem
+  \node[font=\footnotesize] at (1.90, -3.74) {jedno poddrzewo};
+
+  \node[anchor=east, font=\footnotesize] at (3.95, -3.74) {rząd:};
+  \draw[draw=black!80, fill=black!85] (4.05, -3.83) rectangle (4.23, -3.65);
+  \node[font=\footnotesize] at (4.38, -3.74) {$0$};
+  \draw[draw=black!80, fill=gray!70]  (4.65, -3.83) rectangle (4.83, -3.65);
+  \node[font=\footnotesize] at (4.98, -3.74) {$1$};
+  \draw[draw=black!80, fill=white]    (5.25, -3.83) rectangle (5.43, -3.65);
+  \node[font=\footnotesize] at (5.58, -3.74) {$2$};
+
+  \node[anchor=east, font=\footnotesize] at (8.97, -3.74) {kostka $\pi^w = \ast\, P_{21} \ast$};
+\end{tikzpicture}}
 \end{center}
-\end{column}
-\begin{column}{.5\textwidth}
-\begin{itemize}
-\item The cube $\ast P_{21}\ast$ has $100$ leaves: $1+18+81$ of orders $0,1,2$.
-\item With $t=1$ the query reads the private leaf (order $0<t$) directly, plus the $\alpha_1=18$ boxes:
-\begin{itemize}
-\item \textcolor{orange}{9 boxes $\ast P_{21}P_{ij}$} (rows): $10$ leaves each, level 1 starred;
-\item \textcolor{teal}{9 boxes $P_{ij}P_{21}\Pz$} (single cells): level 3 is $\Pz$.
+\vspace{-0.3em}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item Kostka $\ast\, P_{21}\ast$ ma $100$ liści ($1+18+81$ odpowiednio rzędów $0,1,2$). Dla $t=1$ zapytanie odczytuje liść prywatny ($d=0<t$) oraz $\alpha_1=18$ pudełek: \textcolor{orange!85!black}{9 pudełek $\ast\, P_{21}P_{ij}$} (wiersze po $10$ liści) i~\textcolor{orange!85!black}{9 pudełek $P_{ij}P_{21}\Pz$} (pojedyncze komórki) — razem pozostałe $90+9=99$ liści.
+  \item Pudełko z~gwiazdką \emph{nie} jest poddrzewem rekurencji: składa się z~tego samego liścia każdego poddrzewa.
 \end{itemize}
-\item These contain the other $90+9=99$ leaves.
-\item A box with a star is \emph{not} a subtree of the recursion: it consists of the same leaf of every subtree.
-\end{itemize}
-\end{column}
-\end{columns}
 \end{frame}
 
-\begin{frame}[t]{Definition of a box (and why a star includes $\Pz$)}
-\footnotesize
-Fix the switching order $t$, $0\le t\le m$. Boxes will collect the leaves of order $\ge t$, i.e.\ leaves choosing $\Pz$ at most $m-t$ times.
+\begin{frame}[t]{Definicja pudełka (i dlaczego gwiazdka obejmuje $\Pz$)}
+\small
+Znając \(0 \le t \le m\) chcemy zbierać w pudełkach tylko liście rzędu \(\ge t\), tzn.\ liście wybierające \(\Pz\) co najwyżej \(m-t\) razy.
 
 \begin{definition}
-A \textbf{box} is a cube $\pi$ such that (i) at most $m-t$ of its symbols are $\Pz$ or $\ast$, and (ii) every star is at a lower level than every $\Pz$. Read by increasing level, its $\Pz$'s and stars are
-$$\underbrace{\ast\cdots\ast}_{e}\ \underbrace{\Pz\cdots\Pz}_{f-e},\qquad 0\le e\le f\le m-t,$$
-and its other $L-f$ symbols are among the nine $\Pij$.
+\textbf{Pudełko} to kostka $\pi$ taka, że (i) co najwyżej \(m-t\) jej symboli to \(\Pz\) lub \(\ast\), oraz (ii) każda gwiazdka znajduje się na niższym poziomie niż każde \(\Pz\). Czytając według rosnących poziomów, jej symbole \(\Pz\) oraz gwiazdki mają postać
+\begin{align*}
+    \underbrace{\ast\cdots\ast}_{e}\ \cdots \underbrace{\Pz\cdots\Pz}_{f-e},\qquad 0\le e\le f\le m-t
+\end{align*}
+a jej pozostałe $L-f$ symboli należy do dziewięciu składników $\Pij$.
 \end{definition}
 \begin{itemize}
-\item A leaf of a box picks $\Pz$ at most $f\le m-t$ times, so it has order $\ge t$.
-\item By (ii), a box is a leaf of order $\ge t$ with its $e$ \emph{lowest} $\Pz$'s turned into stars (not an arbitrary subset). So each leaf yields at most $m+1$ boxes: this keeps the total small (Lemma 29).
-\item \textbf{A star means all ten terms, $\Pz$ included.} One box then collects leaves of several orders ($m-f$ to $m-f+e$). If a star meant only the nine $\Pij$, each box would fix the set of $\Pz$-levels, and $w$ would need a box per subset of $Q$ of size $\le m-t$: about $2^m=\sqrt D$ boxes for small $t$, so $\approx\sqrt D$ query time, no saving below $N^2$ for $N^2/\sqrt D$ queries.
-\item The definition does not mention $w$: the same box serves many outputs.
+\item Liść pudełka wybiera $\Pz$ co najwyżej $f\le m-t$ razy, ma więc rząd $\ge t$.
+\item Z warunku (ii) pudełko to liść rzędu $\ge t$, w którym $e$ \emph{najniższych} wystąpień $\Pz$ zamieniono na gwiazdki (a nie dowolny podzbiór). Zatem każdy liść wyznacza co najwyżej $m+1$ pudełek: utrzymuje to ich łączną liczbę na niskim poziomie (Lemat 29).
+\item Definicja nie wspomina o $w$: to samo pudełko obsługuje wiele wyjść.
 \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Finding the box of a leaf: scan from the highest level, stop after $t$ non-$\Pz$ terms}
+\begin{frame}[t]{Znajdowanie pudełka danego liścia}
 \small
-Let $\tau$ contribute to $w$ with order $\ge t$. Go through the levels of $Q$ \emph{from the highest down}; stop once $t$ levels with a term $\ne\Pz$ have been seen. The box of $\tau$ equals $\tau$ everywhere except that \textbf{every level of $Q$ below the stopping level gets a star}.
+Niech $\tau$ wchodzi w skład $w$ i ma rząd $\ge t$. Przeglądamy poziomy z $Q$ \emph{od najwyższego w dół}; zatrzymujemy się po napotkaniu $t$ poziomów ze składnikiem $\ne\Pz$. Pudełko liścia $\tau$ jest równe $\tau$ wszędzie poza tym, że \textbf{każdy poziom z $Q$ poniżej poziomu zatrzymania otrzymuje gwiazdkę}.
 
 \medskip
-\textbf{Examples} ($m=4$, $t=2$, levels $\ell_1<\ell_2<\ell_3<\ell_4$ of $Q$):
+\textbf{Przykłady} ($m=4$, $t=2$, poziomy $\ell_1<\ell_2<\ell_3<\ell_4$ zbioru $Q$):
 \begin{itemize}
-\item $\tau$ picks $P_{12},\Pz,P_{31},P_{22}$: we see $P_{22}$ at $\ell_4$, $P_{31}$ at $\ell_3$, stop. Box $=\ast\ \ast\ P_{31}\ P_{22}$ (it contains $\tau$ and 99 other leaves differing only at $\ell_1,\ell_2$).
-\item $\tau$ picks $\Pz,P_{23},\Pz,P_{11}$: stop at $\ell_2$. Box $=\ast\ P_{23}\ \Pz\ P_{11}$.
+\item $\tau$ wybiera $P_{12},\Pz,P_{31},P_{22}$: widzimy $P_{22}$ na $\ell_4$, $P_{31}$ na $\ell_3$, stop. Pudełko $=\ast\ \ast\ P_{31}\ P_{22}$ (zawiera $\tau$ oraz 99 innych liści różniących się wyłącznie na $\ell_1,\ell_2$).
+\item $\tau$ wybiera $\Pz,P_{23},\Pz,P_{11}$: stop na $\ell_2$. Pudełko $=\ast\ P_{23}\ \Pz\ P_{11}$.
 \end{itemize}
 
 \medskip
-\textbf{In symbols.} For $\tau$ contributing to $w$ of order $\ge t$:
+\textbf{Symbolicznie.} Dla $\tau$ rzędu $\ge t$ wchodzącego w skład $w$:
 \begin{align*}
-Z&:=\{\ell\in Q:\tau_\ell=\Pz\}&&\text{(levels where $\tau$ picks }\Pz\text{; ``zero'')}\\
-V&:=Z\cup\{\text{the }m-t-|Z|\text{ lowest levels of }Q\setminus Z\}&&(Z\text{ padded from the bottom})\\
-F_V&:=\{\ell\in Q:\ell<\min(Q\setminus V)\}&&\text{(levels not reached; ``free'')}
+Z&:=\{\ell\in Q:\tau_\ell=\Pz\}&&\text{(poziomy, na których $\tau$ wybiera }\Pz\text{; ,,zero'')}\\
+V&:=Z\cup\{\text{najniższe }m-t-|Z|\text{ poziomów z }Q\setminus Z\}&&(Z\text{ uzupełnione od dołu})\\
+F_V&:=\{\ell\in Q:\ell<\min(Q\setminus V)\}&&\text{(poziomy nieosiągnięte; ,,wolne'')}
 \end{align*}
-$|V|=m-t$: $V$ is all of $Q$ except the $t$ levels where we saw a non-$\Pz$ term. For any $V\subseteq Q$ put $F_V:=Q$ if $V=Q$: $F_V$ is the longest initial segment of $Q$ contained in $V$.
+$|V|=m-t$: $V$ to cały zbiór $Q$ z wyjątkiem $t$ poziomów, na których napotkaliśmy składnik $\ne\Pz$. Dla dowolnego $V\subseteq Q$ przyjmujemy $F_V:=Q$, gdy $V=Q$: $F_V$ to najdłuższy odcinek początkowy zbioru $Q$ zawarty w $V$.
 \end{frame}
 
-\begin{frame}[t]{The boxes of an output string $w$}
+\begin{frame}[t]{Pudełka słowa wyjściowego $w$}
 \small
-For $V\subseteq Q$ with $|V|=m-t$, let $\mathcal B_V$ be the set of the $9^t$ cubes $\pi$ with
-$$\pi_\ell=\begin{cases}\ast&\ell\in F_V\\ \Pz&\ell\in V\setminus F_V\\ \text{one of the nine }\Pij&\ell\in Q\setminus V\\ \text{the term }\Pij\text{ with }w_\ell=z_{ij}&\ell\notin Q.\end{cases}$$
+Dla $V\subseteq Q$ o mocy $|V|=m-t$ niech $\mathcal B_V$ oznacza zbiór $9^t$ kostek $\pi$ takich, że
+$$\pi_\ell=\begin{cases}\ast&\ell\in F_V\\ \Pz&\ell\in V\setminus F_V\\ \text{jeden z dziewięciu składników }\Pij&\ell\in Q\setminus V\\ \text{składnik }\Pij\text{ dla }w_\ell=z_{ij}&\ell\notin Q.\end{cases}$$
 \begin{itemize}
-\item Each is a box: (i) $|V|=m-t$ symbols are $\Pz$ or $\ast$; (ii) stars are below the $\Pz$'s because $F_V$ is an initial segment of $Q$. It has $10^{|F_V|}$ leaves.
-\item The \textbf{boxes of $w$} are all of $\mathcal B_V$, $|V|=m-t$. The box of $\tau$ is the one in $\mathcal B_V$ carrying $\tau$'s terms on $Q\setminus V$. ($\mathcal B_V$ depends on $w$, omitted from the notation.)
-\item \textbf{Counting.} There are $\binom m{m-t}$ sets $V$, hence $\binom mt9^t=\alpha_t$ boxes: exactly as many as leaves of order $t$ contributing to $w$. Indeed, for such a leaf take the lowest level of $Q$ where it picks $\ne\Pz$ and put stars at all lower levels of $Q$ (all levels if $t=0$): this is a bijection onto the boxes of $w$.
+\item Każda z nich jest pudełkiem: (i) $|V|=m-t$ symboli to $\Pz$ lub $\ast$; (ii) gwiazdki znajdują się poniżej symboli $\Pz$, ponieważ $F_V$ jest odcinkiem początkowym $Q$. Ma ono $10^{|F_V|}$ liści.
+\item \textbf{Pudełka słowa $w$} to suma wszystkich $\mathcal B_V$ dla $|V|=m-t$. Pudełkiem liścia $\tau$ jest to pudełko w $\mathcal B_V$, które na $Q\setminus V$ ma składniki takie jak $\tau$. ($\mathcal B_V$ zależy od $w$, co pomijamy w zapisie.)
+\item \textbf{Zliczanie.} Istnieje $\binom m{m-t}$ zbiorów $V$, a więc $\binom mt9^t=\alpha_t$ pudełek: dokładnie tyle samo, ile liści rzędu $t$ wchodzących w skład $w$. Istotnie, dla takiego liścia bierzemy najniższy poziom z $Q$, na którym wybiera on $\ne\Pz$, i wstawiamy gwiazdki na wszystkich niższych poziomach z $Q$ (na wszystkich poziomach, gdy $t=0$): jest to bijekcja na zbiór pudełek słowa $w$.
 \end{itemize}
-\begin{alertblock}{Remarkable}
-The $\alpha_t$ boxes cover \emph{every} leaf of order from $t$ to $m$, though they are only as many as the leaves of order exactly $t$.
+\begin{alertblock}{Warte uwagi}
+Te $\alpha_t$ pudełek pokrywa \emph{każdy} liść rzędu od $t$ do $m$, mimo że jest ich tylko tyle, ile liści rzędu dokładnie $t$.
 \end{alertblock}
 \end{frame}
 
-\begin{frame}[t]{Figure 10: the boxes of $w$ for $m=4$, $t=2$}
+\begin{frame}[t]{Rysunek 10: pudełka słowa $w$ dla $m=4$, $t=2$}
 \small
 \begin{center}
 \begin{tabular}{c|cccc|l|c}
 \toprule
-$V$ & $\ell_1$ & $\ell_2$ & $\ell_3$ & $\ell_4$ & sets $Z$ of its leaves & leaves per box\\\midrule
+$V$ & $\ell_1$ & $\ell_2$ & $\ell_3$ & $\ell_4$ & zbiory $Z$ jego liści & liście na pudełko\\\midrule
 $\{\ell_1,\ell_2\}$ & $\ast$ & $\ast$ & $\Pij$ & $\Pij$ & $\emptyset,\{\ell_1\},\{\ell_2\},\{\ell_1,\ell_2\}$ & $10^2$\\
 $\{\ell_1,\ell_3\}$ & $\ast$ & $\Pij$ & $\Pz$ & $\Pij$ & $\{\ell_3\},\{\ell_1,\ell_3\}$ & $10$\\
 $\{\ell_1,\ell_4\}$ & $\ast$ & $\Pij$ & $\Pij$ & $\Pz$ & $\{\ell_4\},\{\ell_1,\ell_4\}$ & $10$\\
@@ -113,11 +198,13 @@ $\{\ell_3,\ell_4\}$ & $\Pij$ & $\Pij$ & $\Pz$ & $\Pz$ & $\{\ell_3,\ell_4\}$ & $1
 \end{tabular}
 \end{center}
 \begin{itemize}
-\item Each row is one set $V$ (six sets of $m-t=2$ levels) and stands for $9^t=81$ boxes, one per choice of the two $\Pij$. Outside $Q$ all boxes carry the terms of the private leaf of $w$.
-\item Read each row from right to left: it stops at its second $\Pij$; levels to its left ($F_V$) carry stars.
-\item Every set $Z$ with $|Z|\le2$ appears in exactly one row (Lemma 27). So $6\cdot81=486=\alpha_2$ boxes contain each of the $\alpha_2+\alpha_3+\alpha_4=486+2916+6561=9963$ leaves of order $\ge2$ exactly once.
+\item Każdy wiersz odpowiada jednemu zbiorowi $V$ (sześć zbiorów po $m-t=2$ poziomy) i reprezentuje $9^t=81$ pudełek — po jednym na każdy wybór dwóch składników $\Pij$. Poza $Q$ wszystkie pudełka zawierają składniki liścia prywatnego słowa $w$.
+\item Czytaj każdy wiersz od prawej do lewej: zatrzymuje się na drugim $\Pij$; poziomy na lewo od niego ($F_V$) mają gwiazdki.
+\item Każdy zbiór $Z$ o mocy $|Z|\le2$ występuje w dokładnie jednym wierszu (Lemat 27). Zatem $6\cdot81=486=\alpha_2$ pudełek zawiera każdy z $\alpha_2+\alpha_3+\alpha_4=486+2916+6561=9963$ liści rzędu $\ge2$ dokładnie raz.
 \end{itemize}
 \end{frame}
+
+% Lematy 27 i 28
 
 \begin{frame}[t]{Lemma 27: every leaf of order $\ge t$ lies in exactly one box}
 \small
